@@ -89,6 +89,8 @@
   .fila-obj{display:flex;align-items:center;gap:8px}
   .obj{font-family:var(--f-mono);font-size:13px;color:var(--accInk);background:var(--accSoft);border-radius:calc(var(--rc) * .6);padding:4px 8px}
   .ayuda{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--t4);background:none;color:var(--t3);font-size:13px;display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+  .pantalla[data-dibujo=derecha] .ej{flex-direction:row-reverse}
+  .pantalla[data-dibujo=derecha] .tecnica{margin-left:0}
   .tecnica{align-self:flex-start;margin-left:76px;display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--accInk);font-family:var(--f-mono);font-size:13px;letter-spacing:.04em;cursor:pointer;padding:0;min-height:32px}
   .series{display:flex;gap:8px;overflow:hidden;margin-right:-14px}
   .serie{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:var(--rchip);border:1.5px solid var(--borde2);background:transparent;color:var(--t3);font-size:17px;font-weight:700;cursor:pointer}
@@ -144,6 +146,48 @@
   .nav a.on{color:var(--accInk)}
   .nav a.on span.i{background:var(--accSoft)}
   .leyenda{font-size:13px;color:#8E948F;text-align:center;max-width:390px;margin:0}
+  .pantalla{min-height:790px}
+  .valor .num{font-size:calc(32px * var(--esc, 1))}
+  .ultima b{font-size:min(calc(18px * var(--esc, 1)), 20px)}
+  .pantalla[data-brillo=true] .cta{box-shadow:0 10px 30px var(--accGlow)}
+  #vistas{justify-content:center}
+
+  /* Vista Progreso */
+  .pg-barra{display:flex;align-items:center;gap:4px;padding:18px 10px 8px 16px}
+  .pg-tit{font-family:var(--f-disp);font-weight:var(--w-disp);font-size:21px;letter-spacing:.02em}
+  .pg-cuerpo{padding:8px 12px 12px;display:flex;flex-direction:column;gap:var(--gap,14px)}
+  .pg-card{padding:16px 14px 10px;display:flex;flex-direction:column;gap:6px}
+  .pg-card h3{margin:0;font-family:var(--f-disp);font-weight:var(--w-disp);font-size:18px;letter-spacing:.05em;text-transform:var(--tt)}
+  .pg-card p{margin:0 0 4px;font-size:14px;color:var(--t2);line-height:1.35}
+  .pg-select{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 14px;margin:10px 0 6px;border:2px solid var(--accInk);border-radius:var(--rc);font-size:17px}
+  .pg-select small{position:absolute;top:-10px;left:12px;padding:0 4px;background:var(--sup);color:var(--accInk);font-size:13px}
+  .pantalla[data-tarjeta=plana] .pg-select small{background:var(--sup2)}
+  .g-grid{stroke:var(--borde2);stroke-width:1}
+  .g-eje{fill:var(--t3);font-family:var(--f-mono);font-size:11px}
+  .g-traza{fill:none;stroke:var(--graf);stroke-width:1.5;stroke-dasharray:3 3;opacity:.7}
+  .g-punto{fill:var(--graf)}
+  .g-rend{fill:none;stroke:var(--t2);stroke-width:2.2}
+  .p-ok{fill:var(--graf)} .p-medio{fill:var(--ambar)} .p-mal{fill:var(--naranja)}
+  .b-ok{stroke:var(--graf);opacity:.55;stroke-dasharray:5 4} .b-cero{stroke:var(--t4);stroke-dasharray:5 4} .b-mal{stroke:var(--naranja);opacity:.55;stroke-dasharray:5 4}
+  .g-valor{fill:var(--grafInk);font-family:var(--f-mono);font-weight:700;font-size:13px}
+
+  /* Imagen para compartir: siempre oscura, como en la app */
+  .compartir{min-height:0;width:360px;max-width:100%;border-radius:24px;padding:26px 24px 22px;gap:0;border:1px solid var(--accLinea);background-color:var(--bg);background-size:cover;background-position:center;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .cmp-cab{display:flex;align-items:center;gap:10px}
+  .cmp-logo{width:30px;height:30px;border-radius:8px;background:var(--acc);color:var(--onAcc);display:grid;place-items:center;overflow:hidden;font-family:var(--f-disp);font-weight:var(--w-disp);font-size:15px}
+  .cmp-logo img{width:100%;height:100%;object-fit:cover}
+  .cmp-cab b{color:var(--accInk);font-size:13px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+  .cmp-fecha{margin-top:16px;font-family:var(--f-disp);font-weight:var(--w-disp);font-size:28px;line-height:1.1}
+  .cmp-sub{color:var(--t2);font-size:15px;margin-top:2px}
+  .cmp-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+  .cmp-stats div{padding:12px 14px;border-radius:var(--rc);background:rgba(255,255,255,.05);border:1px solid var(--accLinea)}
+  .cmp-stats small{display:block;color:var(--t2);font-size:10px;letter-spacing:.1em}
+  .cmp-stats b{display:block;margin-top:4px;font-size:22px;font-weight:800;font-family:var(--f-mono)}
+  .compartir hr{width:100%;border:0;border-top:1px solid var(--accLinea);margin:16px 0 8px}
+  .cmp-ej{display:flex;flex-direction:column;padding:5px 0}
+  .cmp-ej b{font-size:14px}
+  .cmp-ej span{color:var(--t2);font-size:12px;font-family:var(--f-mono)}
+  .cmp-web{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:15px;font-weight:800}
 </style>
 </head>
 <body>
@@ -166,7 +210,7 @@
   <section class="panel" aria-label="Opciones de marca">
     <header class="cab">
       <h1>Configurador de marca</h1>
-      <p>Elige el aspecto de tu versión de TrueLift y mira al momento cómo queda la pantalla de registro durante un entrenamiento.</p>
+      <p>Elige el aspecto de tu versión de TrueLift y mira al momento cómo quedan sus pantallas: el registro durante un entrenamiento, el progreso y la imagen que comparten tus clientes.</p>
     </header>
 
     <div class="grupo">
@@ -196,6 +240,10 @@
         <span>Fondo</span>
         <div class="seg" id="fondo"></div>
       </div>
+      <div class="campo">
+        <span>Color de las gráficas (se ve en la vista Progreso)</span>
+        <div class="fila"><div class="seg" id="graficaModo"></div><input type="color" id="graficaColor" aria-label="Color propio de las gráficas"></div>
+      </div>
     </div>
 
     <div class="grupo">
@@ -215,13 +263,19 @@
       <label class="campo"><span>Redondez: <b id="radioTxt"></b></span><input type="range" id="radio" min="0" max="28" step="1"></label>
       <div class="campo"><span>Botón principal</span><div class="seg" id="boton"></div></div>
       <div class="campo"><span>Tarjetas</span><div class="seg" id="tarjeta"></div></div>
+      <div class="campo"><span>Bordes</span><div class="seg" id="bordes"></div></div>
+      <div class="campo"><span>Brillo en el botón principal</span><div class="seg" id="brillo"></div></div>
+      <div class="campo"><span>Tamaño de las cifras (kg, reps)</span><div class="seg" id="cifras"></div></div>
+      <div class="campo"><span>Dibujo del ejercicio</span><div class="seg" id="dibujo"></div></div>
+      <div class="campo"><span>Figura de los dibujos al empezar</span><div class="seg" id="figura"></div></div>
       <div class="campo"><span>Espaciado</span><div class="seg" id="densidad"></div></div>
       <p class="nota">Los avisos en rojo y naranja son iguales en todas las marcas para que se entiendan siempre.</p>
     </div>
 
     <div class="grupo">
       <h2>Menú de navegación</h2>
-      <div class="campo"><span>Estilo de iconos</span><div class="seg" id="iconos"></div></div>
+      <div class="campo"><span>Dibujos de los iconos</span><div class="seg" id="juego"></div></div>
+      <div class="campo"><span>Trazo de los iconos</span><div class="seg" id="iconos"></div></div>
       <div class="campo"><span>Pestaña activa</span><div class="seg" id="indicador"></div></div>
       <div class="campo"><span>Nombres de las pestañas</span><div class="seg" id="etiquetas"></div></div>
     </div>
@@ -230,6 +284,22 @@
       <h2>Toque personal</h2>
       <div class="campo"><span>Logo en la barra de la sesión</span><div class="seg" id="logoBarraOp"></div></div>
       <div class="campo"><span>Texto del botón principal</span><div class="seg" id="cta"></div></div>
+    </div>
+
+    <div class="grupo">
+      <h2>Imagen para compartir</h2>
+      <div class="dos">
+        <label class="campo"><span>Web o red social</span><input type="text" id="web" maxlength="32"></label>
+        <label class="campo"><span>Foto de fondo (opcional)</span><input type="file" id="fondoCompartir" accept="image/png,image/jpeg,image/webp"></label>
+      </div>
+      <p class="nota">Es la imagen que tus clientes comparten al terminar un entrenamiento. Mírala en la vista Compartir.</p>
+    </div>
+
+    <div class="grupo">
+      <h2>Sonido</h2>
+      <div class="campo"><span>Pitido de los minutos de descanso</span>
+        <div class="fila"><div class="seg" id="pitido"></div><button class="btn" type="button" id="escuchar">Escuchar</button></div>
+      </div>
     </div>
 
     <div class="grupo">
@@ -243,6 +313,7 @@
   </section>
 
   <aside class="vista" aria-label="Vista previa">
+    <div class="seg" id="vistas" role="group" aria-label="Pantalla de ejemplo"></div>
     <div class="icono-app">
       <div class="ico" id="icoApp"></div>
       <div><b id="nombreApp"></b><small>Icono en el móvil</small></div>
@@ -266,7 +337,7 @@
 
         <div class="p-cuerpo">
           <div class="ej">
-            <div class="miniatura"><img src="../escritorio/media/repdb/hombre/db-bench-press-peak.webp" alt="Figura del press banca con mancuernas"></div>
+            <div class="miniatura"><img id="figuraEj" src="../escritorio/media/repdb/hombre/db-bench-press-peak.webp" alt="Figura del press banca con mancuernas"></div>
             <div class="ej-tx">
               <small>EJERCICIO 1/4</small>
               <b>Press banca con mancuernas</b>
@@ -322,8 +393,53 @@
           <a href="#"><span class="i" data-ico="nutricion"></span><span class="lbl">Nutrición</span></a>
         </nav>
       </div>
+
+      <div class="pantalla" id="pProgreso" hidden>
+        <div class="pg-barra">
+          <span class="pg-tit">5 días Torso-Pierna</span>
+          <button class="icbtn" type="button" aria-label="Cambiar nombre de la rutina"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.2L15.5 5.5l3 3L8.2 18.8zM13.5 7.5l3 3"/></svg></button>
+          <span style="flex:1"></span>
+          <button class="icbtn" type="button" aria-label="Ajustes de progreso"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4"/></svg></button>
+        </div>
+        <div class="pg-cuerpo">
+          <section class="card pg-card">
+            <h3>Estado para entrenar</h3>
+            <p>Tu disposición estimada por día.</p>
+            <svg id="grEstado" viewBox="0 0 320 160" role="img" aria-label="Gráfica de estado para entrenar"></svg>
+          </section>
+          <section class="card pg-card">
+            <h3>Rendimiento de sesión</h3>
+            <p>Cómo rinde Pierna 1 frente a tus sesiones anteriores.</p>
+            <div class="pg-select"><small>Vista de rendimiento</small><span>Pierna 1</span><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 4h8L6 9z"/></svg></div>
+            <svg id="grRend" viewBox="0 0 320 198" role="img" aria-label="Gráfica de rendimiento de sesión"></svg>
+          </section>
+        </div>
+        <nav class="nav" aria-label="Pestañas">
+          <a href="#"><span class="i" data-ico="rutina"></span><span class="lbl">Rutina</span></a>
+          <a href="#"><span class="i" data-ico="registro"></span><span class="lbl">Registro</span></a>
+          <a href="#" class="on" aria-current="page"><span class="i" data-ico="progreso"></span><span class="lbl">Progreso</span></a>
+          <a href="#"><span class="i" data-ico="nutricion"></span><span class="lbl">Nutrición</span></a>
+        </nav>
+      </div>
     </div>
-    <p class="leyenda">Vista aproximada de la pestaña Registro durante una sesión. Puedes tocar kilos, repeticiones, RIR y la serie.</p>
+
+    <div class="pantalla compartir" id="tarjetaCompartir" hidden>
+      <div class="cmp-cab"><span class="cmp-logo" id="cmpLogo"></span><b id="cmpNombre">TRUELIFT</b></div>
+      <div class="cmp-fecha">Sábado, 28 nov</div>
+      <div class="cmp-sub">Torso A · Semana 3</div>
+      <div class="cmp-stats">
+        <div><small>TONELAJE</small><b>5.773 kg</b></div>
+        <div><small>REPS TOTALES</small><b>129</b></div>
+      </div>
+      <hr>
+      <div class="cmp-ej"><b>Press banca con mancuernas</b><span>36/32/32/32 kg · 4×8/10/10/10 reps · RIR 1/2/2/2</span></div>
+      <div class="cmp-ej"><b>Remo con barra</b><span>70 kg · 4×8/8/8/7 reps · RIR 2/2/1/1</span></div>
+      <div class="cmp-ej"><b>Press militar con mancuernas</b><span>20 kg · 3×10/9/8 reps · RIR 1/1/0</span></div>
+      <div class="cmp-ej"><b>Jalón al pecho</b><span>55 kg · 3×12/11/10 reps · RIR 2/1/1</span></div>
+      <hr>
+      <div class="cmp-web"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"/></svg><span id="cmpWeb">www.truelift.es</span></div>
+    </div>
+    <p class="leyenda" id="leyenda"></p>
   </aside>
 </div>
 
@@ -381,32 +497,143 @@
   const CTAS = { registrar: 'Registrar serie 1', guardar: 'Guardar serie 1', hecha: 'Serie 1 hecha' };
   const ctaTexto = (tipo, n) => ({ registrar: `Registrar serie ${n}`, guardar: `Guardar serie ${n}`, hecha: `Serie ${n} hecha` })[tipo] || `Registrar serie ${n}`;
 
-  // Iconos del menú: cada uno en trazo (line) y en relleno (solid). El estilo
-  // decide cómo se pintan; las formas son las mismas para que solo cambie el carácter.
-  const ICONOS = {
-    rutina: { line: 'M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 8h8M8 12h8M8 16h5', solid: 'M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 7v2h8V7zM8 11v2h8v-2zM8 15v2h5v-2z' },
-    registro: { line: 'M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12', solid: 'M4.5 6h3v12h-3zM16.5 6h3v12h-3zM1.5 9.5h2v5h-2zM20.5 9.5h2v5h-2zM7.5 11h9v2h-9z' },
-    progreso: { line: 'M3 17l6-6 4 4 8-8M15 7h6v6', solid: 'M3 20v-3l6-6 4 4 8-8v13zM15 4h6v6z' },
-    nutricion: { line: 'M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 0-3 3-3 7h3v11', solid: 'M4 3h1.5v5h1V3h1v5h1V3H10v5a3 3 0 0 1-2.1 2.9V21H6.1V10.9A3 3 0 0 1 4 8zM17.8 3C15.6 3 14 6 14 10.5h2.1V21H18V3z' }
+  // Iconos del menú. Dos palancas independientes: el JUEGO decide qué se
+  // dibuja (cuaderno o lápiz, cubiertos o plato…) y el TRAZO cómo se pinta.
+  // Cada icono tiene su trazo (line); el juego clásico trae además la silueta
+  // completa (solid) y los demás una zona de relleno (fill) que no tapa los
+  // detalles interiores.
+  const JUEGOS = {
+    clasico: { nombre: 'Clásico', iconos: {
+      rutina: { line: 'M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 8h8M8 12h8M8 16h5', solid: 'M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 7v2h8V7zM8 11v2h8v-2zM8 15v2h5v-2z' },
+      registro: { line: 'M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12', solid: 'M4.5 6h3v12h-3zM16.5 6h3v12h-3zM1.5 9.5h2v5h-2zM20.5 9.5h2v5h-2zM7.5 11h9v2h-9z' },
+      progreso: { line: 'M3 17l6-6 4 4 8-8M15 7h6v6', solid: 'M3 20v-3l6-6 4 4 8-8v13zM15 4h6v6z' },
+      nutricion: { line: 'M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 0-3 3-3 7h3v11', solid: 'M4 3h1.5v5h1V3h1v5h1V3H10v5a3 3 0 0 1-2.1 2.9V21H6.1V10.9A3 3 0 0 1 4 8zM17.8 3C15.6 3 14 6 14 10.5h2.1V21H18V3z' }
+    } },
+    sobrio: { nombre: 'Sobrio', iconos: {
+      rutina: { line: 'M4 20l1.2-4.2L15.5 5.5l3 3L8.2 18.8zM13.5 7.5l3 3M4 20h16', fill: 'M5.2 15.8L15.5 5.5l3 3L8.2 18.8z' },
+      registro: { line: 'M12 20a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM9 9.2V7a3 3 0 0 1 6 0v2.2', fill: 'M12 20a6 6 0 1 0 0-12 6 6 0 0 0 0 12z' },
+      progreso: { line: 'M5.5 12h3v8h-3zM10.5 8h3v12h-3zM15.5 4h3v16h-3zM3 20h18', fill: 'M5.5 12h3v8h-3zM10.5 8h3v12h-3zM15.5 4h3v16h-3z' },
+      nutricion: { line: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z', fill: 'M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z' }
+    } },
+    deportivo: { nombre: 'Deportivo', iconos: {
+      rutina: { line: 'M8.5 3.5h7v3h-7zM8.5 5H5.5v16h13V5h-3M9 13.5l2 2 4-4.5', fill: 'M8.5 3.5h7v3h-7z' },
+      registro: { line: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z', fill: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z' },
+      progreso: { line: 'M3 21v-6h6v6M9 21V10h6v11M15 21v-8h6v8M2 21h20M12 2.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z', fill: 'M3 15h6v6H3zM9 10h6v11H9zM15 13h6v8h-6z' },
+      nutricion: { line: 'M12 7.5c-2-1.5-7-1-7 5 0 4 3 8 5 8 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8 0-6-5-6.5-7-5zM12 7.5c0-2 1-3.5 3-4.5', fill: 'M12 7.5c-2-1.5-7-1-7 5 0 4 3 8 5 8 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8 0-6-5-6.5-7-5z' }
+    } },
+    divertido: { nombre: 'Divertido', iconos: {
+      rutina: { line: 'M7 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7zM4 7h3M4 12h3M4 17h3M10.5 9c1-1.5 1.8 1.5 2.8 0s1.8 1.5 2.8 0M10.5 14h5', fill: 'M7 3h3v18H7z' },
+      registro: { line: 'M3 5h18M4 3v4M20 3v4M8 5l3 6.5M16 5l-3 6.5M11 11.5h2M12 11.5V16M12 16l-3 5M12 16l3 5M12 9.6a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2z', fill: 'M12 9.6a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2zM2.5 2.5h3v5h-3zM18.5 2.5h3v5h-3z' },
+      progreso: { line: 'M12 3c3 2 4.5 5.5 4.5 9.5L14 15h-4l-2.5-2.5C7.5 8.5 9 5 12 3zM12 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM10 15l-1 4 3-1.8 3 1.8-1-4M7.5 12.5L5 15.5l3 .2M16.5 12.5l2.5 3-3 .2', fill: 'M12 3c3 2 4.5 5.5 4.5 9.5L14 15h-4l-2.5-2.5C7.5 8.5 9 5 12 3zM12 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z' },
+      nutricion: { line: 'M3 12h18c0 4.5-4 8-9 8s-9-3.5-9-8zM8 9c0-1.5 1.2-1.5 1.2-3S8 4.5 8 3M12 9c0-1.5 1.2-1.5 1.2-3S12 4.5 12 3M16 9c0-1.5 1.2-1.5 1.2-3S16 4.5 16 3', fill: 'M3 12h18c0 4.5-4 8-9 8s-9-3.5-9-8z' }
+    } }
   };
+  const LADOS = { izquierda: 'Izquierda', derecha: 'Derecha' };
+  const FIGURAS = { hombre: 'Hombre', mujer: 'Mujer' };
+  const MODOS_GRAFICA = { marca: 'Igual que la marca', propio: 'Otro color' };
+  const BORDES = { finos: 'Finos', marcados: 'Marcados', sin: 'Sin borde' };
+  const MULT_BORDE = { finos: [1, 1], marcados: [2.4, 2], sin: [0, 0.8] }; // [tarjetas, controles]
+  const CIFRAS = { normal: 'Normal', grande: 'Grande', enorme: 'Enorme' };
+  const ESC_CIFRAS = { normal: 1, grande: 1.18, enorme: 1.35 };
+  const VISTAS = { registro: 'Registro', progreso: 'Progreso', compartir: 'Compartir' };
+  const LEYENDAS = {
+    registro: 'Vista aproximada de la pestaña Registro durante una sesión. Puedes tocar kilos, repeticiones, RIR y la serie.',
+    progreso: 'Vista aproximada de la pestaña Progreso. Los puntos naranjas y ámbar son avisos y no cambian con la marca.',
+    compartir: 'Imagen que comparten tus clientes al terminar. Siempre va en oscuro para que se lea bien en redes.'
+  };
+  // Pitidos de los minutos de descanso. El actual de la app es «clásico».
+  const PITIDOS = {
+    clasico: { nombre: 'Clásico', hz: 1320, ms: 100, vol: 0.8 },
+    grave: { nombre: 'Grave', hz: 660, ms: 150, vol: 0.9 },
+    suave: { nombre: 'Suave', hz: 880, ms: 160, vol: 0.45 },
+    agudo: { nombre: 'Agudo y corto', hz: 1760, ms: 70, vol: 0.7 },
+    ascendente: { nombre: 'Ascendente', hz: 880, hz2: 1320, ms: 140, vol: 0.8 }
+  };
+  // Multiplica la opacidad de un color rgba() del tema.
+  const escalaAlfa = (c, m) => c.replace(/rgba\(([^)]+),\s*([\d.]+)\)/, (_, rgbTxt, a) => `rgba(${rgbTxt},${Math.min(1, a * m).toFixed(3)})`);
+  let audio = null;
+  function sonarPitidos(tipo, n = 2) {
+    const p = PITIDOS[tipo] || PITIDOS.clasico;
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = audio.currentTime + 0.06;
+    for (let i = 0; i < n; i++) {
+      const ini = t0 + i * (p.ms + 120) / 1000, fin = ini + p.ms / 1000;
+      const osc = audio.createOscillator(), gan = audio.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(p.hz, ini);
+      if (p.hz2) osc.frequency.linearRampToValueAtTime(p.hz2, fin);
+      gan.gain.setValueAtTime(0, ini);
+      gan.gain.linearRampToValueAtTime(p.vol * 0.5, ini + 0.005);
+      gan.gain.setValueAtTime(p.vol * 0.5, fin - 0.005);
+      gan.gain.linearRampToValueAtTime(0, fin);
+      osc.connect(gan).connect(audio.destination);
+      osc.start(ini); osc.stop(fin + 0.01);
+    }
+  }
+
+  // Gráficas de la vista Progreso: datos de ejemplo, dibujados una vez. El
+  // color sale de las variables CSS, así que al cambiar de marca no se redibujan.
+  function dibujarGraficas() {
+    const estado = [84, 86, 87, 88, 90, 85, 89, 83, 88, 94, 93, 91, 89, 92, 88, 89, 92, 82, 95, 90, 79];
+    const x0 = 44, x1 = 306, y = (v) => 130 - v * 1.2;
+    const xs = (i, n) => x0 + (x1 - x0) * i / (n - 1);
+    let s = '';
+    for (const v of [100, 67, 33, 0]) s += `<line class="g-grid" x1="${x0}" x2="${x1}" y1="${y(v)}" y2="${y(v)}"/><text class="g-eje" x="6" y="${y(v) + 4}">${v}</text>`;
+    s += `<polyline class="g-traza" points="${estado.map((v, i) => `${xs(i, estado.length)},${y(v)}`).join(' ')}"/>`;
+    s += estado.map((v, i) => `<circle class="g-punto" cx="${xs(i, estado.length)}" cy="${y(v)}" r="4.5"/>`).join('');
+    ['1/11', '8/11', '15/11', '22/11', '28/11'].forEach((d, i) => { s += `<text class="g-eje" x="${x0 + (x1 - x0) * i / 4}" y="154" text-anchor="middle">${d}</text>`; });
+    $('grEstado').innerHTML = s;
+
+    const rend = [-4, 2.3, 0.8, -1.8, -0.3, 1.2, 3.1, 4.5, 4.8];
+    const yr = (v) => 104 - v * 17;
+    let g = '';
+    for (const v of [4, 2, 0, -2, -4]) g += `<text class="g-eje" x="4" y="${yr(v) + 4}">${v} %</text>`;
+    g += `<line class="b-ok" x1="${x0}" x2="${x1}" y1="${yr(2)}" y2="${yr(2)}"/><line class="b-cero" x1="${x0}" x2="${x1}" y1="${yr(0)}" y2="${yr(0)}"/><line class="b-mal" x1="${x0}" x2="${x1}" y1="${yr(-2)}" y2="${yr(-2)}"/>`;
+    const pts = rend.map((v, i) => [xs(i, rend.length), yr(v)]);
+    let d = `M${pts[0][0]},${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) { const mx = (pts[i - 1][0] + pts[i][0]) / 2; d += ` C${mx},${pts[i - 1][1]} ${mx},${pts[i][1]} ${pts[i][0]},${pts[i][1]}`; }
+    g += `<path class="g-rend" d="${d}"/>`;
+    g += rend.map((v, i) => `<circle class="${v >= 2 ? 'p-ok' : v > -2 ? 'p-medio' : 'p-mal'}" cx="${pts[i][0]}" cy="${pts[i][1]}" r="6"/>`).join('');
+    g += `<text class="g-valor" x="${x1 - 10}" y="${yr(4.8) - 6}" text-anchor="end">+4,8 %</text>`;
+    ['23/6', '7/7', '24/7', '5/8', '18/8'].forEach((t, i) => { g += `<text class="g-eje" x="${x0 + (x1 - x0) * i / 4}" y="192" text-anchor="middle">${t}</text>`; });
+    $('grRend').innerHTML = g;
+  }
+  let vista = 'registro';
+  let fondoCompartirUrl = null;
+  function mostrarVista() {
+    $('pantalla').hidden = vista !== 'registro';
+    $('pProgreso').hidden = vista !== 'progreso';
+    document.querySelector('.telefono').hidden = vista === 'compartir';
+    $('tarjetaCompartir').hidden = vista !== 'compartir';
+    $('leyenda').textContent = LEYENDAS[vista];
+  }
+  const NOMBRES_ICONO = ['rutina', 'registro', 'progreso', 'nutricion'];
+  const NOMBRES_JUEGO = Object.fromEntries(Object.entries(JUEGOS).map(([k, v]) => [k, v.nombre]));
   const ESTILOS_ICONO = { lineal: 'Lineal', fino: 'Fino', grueso: 'Grueso', geometrico: 'Geométrico', relleno: 'Relleno', duotono: 'Dos tonos' };
-  function svgIcono(nombre, estilo, tam = 22) {
-    const ic = ICONOS[nombre];
+  function svgIcono(nombre, juego, estilo, tam = 22) {
+    const ic = (JUEGOS[juego] || JUEGOS.clasico).iconos[nombre];
     const linea = (w, cap = 'round', join = 'round') => `<path d="${ic.line}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="${cap}" stroke-linejoin="${join}"/>`;
-    const relleno = (op = 1) => `<path d="${ic.solid}" fill="currentColor" fill-rule="evenodd" opacity="${op}"/>`;
+    const zona = (op = 1) => `<path d="${ic.solid || ic.fill}" fill="currentColor" fill-rule="evenodd" opacity="${op}"/>`;
     const cuerpo = {
       lineal: linea(1.8), fino: linea(1.2), grueso: linea(2.6),
-      geometrico: linea(2, 'square', 'miter'), relleno: relleno(), duotono: relleno(0.3) + linea(1.8)
+      geometrico: linea(2, 'square', 'miter'),
+      relleno: ic.solid ? zona() : zona() + linea(2),
+      duotono: zona(0.3) + linea(1.8)
     }[estilo] || linea(1.8);
     return `<svg width="${tam}" height="${tam}" viewBox="0 0 24 24" aria-hidden="true">${cuerpo}</svg>`;
   }
+  // Muestras de los botones de juego y trazo: cada una con la otra palanca actual.
+  function pintarMuestrasIconos() {
+    document.querySelectorAll('[data-muestra-juego]').forEach((s) => { s.innerHTML = NOMBRES_ICONO.map((n) => svgIcono(n, s.dataset.muestraJuego, cfg.iconos, 18)).join(''); });
+    document.querySelectorAll('[data-muestra-trazo]').forEach((s) => { s.innerHTML = NOMBRES_ICONO.map((n) => svgIcono(n, cfg.juego, s.dataset.muestraTrazo, 18)).join(''); });
+  }
 
-  const BASE = { nombre: 'TrueLift', acento: '#A3E020', fondo: 'oscuro', fDisp: 'Saira Condensed', fBody: 'Instrument Sans', fMono: 'IBM Plex Mono', mayus: true, radio: 16, boton: 'relleno', tarjeta: 'borde', densidad: 'normal', iconos: 'lineal', indicador: 'pildora', etiquetas: 'siempre', logoBarra: false, cta: 'registrar' };
+  const BASE = { nombre: 'TrueLift', acento: '#A3E020', fondo: 'oscuro', fDisp: 'Saira Condensed', fBody: 'Instrument Sans', fMono: 'IBM Plex Mono', mayus: true, radio: 16, boton: 'relleno', tarjeta: 'borde', densidad: 'normal', juego: 'clasico', iconos: 'lineal', dibujo: 'izquierda', indicador: 'pildora', etiquetas: 'siempre', logoBarra: false, cta: 'registrar', graficaModo: 'marca', graficaColor: '#6FA8DC', bordes: 'finos', brillo: false, cifras: 'normal', figura: 'hombre', pitido: 'clasico', web: 'www.truelift.es' };
   const PRESETS = {
     'TrueLift': BASE,
-    'Fuerza clásica': { ...BASE, nombre: 'Hierro', acento: '#FF6A2B', fondo: 'calido', fDisp: 'Bebas Neue', fBody: 'Barlow', fMono: 'Roboto Mono', radio: 4, tarjeta: 'plana', iconos: 'geometrico', indicador: 'bloque', densidad: 'compacta', logoBarra: true },
-    'Rendimiento': { ...BASE, nombre: 'Norte', acento: '#4C8DFF', fondo: 'azulado', fDisp: 'Space Grotesk', fBody: 'Inter', fMono: 'JetBrains Mono', mayus: false, radio: 14, boton: 'pildora', iconos: 'duotono', indicador: 'punto', etiquetas: 'activa', cta: 'guardar' },
-    'Estudio': { ...BASE, nombre: 'Forma', acento: '#D6336C', fondo: 'claro', fDisp: 'DM Serif Display', fBody: 'DM Sans', fMono: 'DM Mono', mayus: false, radio: 24, boton: 'contorno', tarjeta: 'sombra', densidad: 'amplia', iconos: 'fino', indicador: 'subrayado', cta: 'hecha' }
+    'Fuerza clásica': { ...BASE, nombre: 'Hierro', acento: '#FF6A2B', fondo: 'calido', fDisp: 'Bebas Neue', fBody: 'Barlow', fMono: 'Roboto Mono', radio: 4, tarjeta: 'plana', juego: 'deportivo', iconos: 'geometrico', indicador: 'bloque', densidad: 'compacta', logoBarra: true, bordes: 'marcados', cifras: 'enorme', pitido: 'grave', web: '@tu_cuenta' },
+    'Rendimiento': { ...BASE, nombre: 'Norte', acento: '#4C8DFF', fondo: 'azulado', fDisp: 'Space Grotesk', fBody: 'Inter', fMono: 'JetBrains Mono', mayus: false, radio: 14, boton: 'pildora', juego: 'sobrio', iconos: 'duotono', indicador: 'punto', etiquetas: 'activa', cta: 'guardar', graficaModo: 'propio', graficaColor: '#14B8A6', brillo: true, cifras: 'grande', pitido: 'ascendente', web: '@tu_cuenta' },
+    'Estudio': { ...BASE, nombre: 'Forma', acento: '#D6336C', fondo: 'claro', fDisp: 'DM Serif Display', fBody: 'DM Sans', fMono: 'DM Mono', mayus: false, radio: 24, boton: 'contorno', tarjeta: 'sombra', densidad: 'amplia', juego: 'divertido', iconos: 'fino', dibujo: 'derecha', indicador: 'subrayado', cta: 'hecha', bordes: 'sin', figura: 'mujer', pitido: 'suave', web: '@tu_cuenta' }
   };
 
   let cfg;
@@ -439,10 +666,14 @@
     const ink = tinta(acc, f.sup, f.claro);
     const onAcc = contraste(acc, '#0A0C0B') >= contraste(acc, '#FFFFFF') ? '#0A0C0B' : '#FFFFFF';
     const r = Number(cfg.radio);
+    const [mb, mc] = MULT_BORDE[cfg.bordes] || MULT_BORDE.finos;
+    const graf = cfg.graficaModo === 'propio' && /^#[0-9a-f]{6}$/i.test(cfg.graficaColor) ? cfg.graficaColor : acc;
     const vars = {
       '--bg': f.bg, '--sup': f.sup, '--sup2': f.sup2, '--t1': f.t1, '--t2': f.t2, '--t3': f.t3, '--t4': f.t4,
-      '--vacio': f.vacio, '--borde': f.borde, '--borde2': f.borde2, '--sombra': f.sombra, '--ambar': f.ambar,
-      '--rojo': f.claro ? '#CC3318' : '#E8412B', '--panel': rgba(acc, f.claro ? 0.07 : 0.05),
+      '--vacio': f.vacio, '--borde': escalaAlfa(f.borde, mb), '--borde2': escalaAlfa(f.borde2, mc), '--sombra': f.sombra, '--ambar': f.ambar,
+      '--rojo': f.claro ? '#CC3318' : '#E8412B', '--naranja': f.claro ? '#B44D06' : '#F0872D', '--panel': rgba(acc, f.claro ? 0.07 : 0.05),
+      '--graf': graf, '--grafInk': tinta(graf, f.sup, f.claro), '--accGlow': rgba(acc, f.claro ? 0.35 : 0.45),
+      '--esc': ESC_CIFRAS[cfg.cifras] || 1,
       '--acc': acc, '--accInk': ink, '--onAcc': onAcc, '--accSoft': rgba(acc, f.claro ? 0.16 : 0.12), '--accLinea': rgba(acc, 0.35),
       '--f-disp': `"${cfg.fDisp}", "${cfg.fBody}", sans-serif`, '--w-disp': F_DISP[cfg.fDisp] || 700,
       '--f-body': `"${cfg.fBody}", system-ui, sans-serif`, '--f-mono': `"${cfg.fMono}", ui-monospace, monospace`,
@@ -450,16 +681,34 @@
       '--rbtn': (cfg.boton === 'pildora' ? 999 : r) + 'px',
       '--tt': cfg.mayus ? 'uppercase' : 'none', '--ls': cfg.mayus ? '.06em' : '0'
     };
-    for (const [k, v] of Object.entries(vars)) pantalla.style.setProperty(k, v);
-    pantalla.dataset.tarjeta = cfg.tarjeta;
-    pantalla.dataset.boton = cfg.boton;
-    pantalla.style.setProperty('--gap', (GAP[cfg.densidad] || 14) + 'px');
+    vars['--gap'] = (GAP[cfg.densidad] || 14) + 'px';
+    document.querySelectorAll('.pantalla').forEach((p) => {
+      for (const [k, v] of Object.entries(vars)) p.style.setProperty(k, v);
+      Object.assign(p.dataset, { tarjeta: cfg.tarjeta, boton: cfg.boton, dibujo: cfg.dibujo, brillo: String(cfg.brillo) });
+    });
+    $('figuraEj').src = `../escritorio/media/repdb/${cfg.figura === 'mujer' ? 'mujer' : 'hombre'}/db-bench-press-peak.webp`;
+    $('graficaColor').value = /^#[0-9a-f]{6}$/i.test(cfg.graficaColor) ? cfg.graficaColor : '#6FA8DC';
+    $('graficaColor').disabled = cfg.graficaModo !== 'propio';
 
     // Menú de navegación.
-    const nav = $('nav');
-    nav.dataset.ind = cfg.indicador;
-    nav.dataset.etiquetas = cfg.etiquetas;
-    nav.querySelectorAll('[data-ico]').forEach((s) => { s.innerHTML = svgIcono(s.dataset.ico, cfg.iconos); });
+    document.querySelectorAll('.nav').forEach((nav) => {
+      nav.dataset.ind = cfg.indicador;
+      nav.dataset.etiquetas = cfg.etiquetas;
+      nav.querySelectorAll('[data-ico]').forEach((s) => { s.innerHTML = svgIcono(s.dataset.ico, cfg.juego, cfg.iconos); });
+    });
+    pintarMuestrasIconos();
+
+    // Imagen para compartir: siempre con la paleta oscura, como en la app.
+    const fo = f.claro ? FONDOS.oscuro : f;
+    const cmp = $('tarjetaCompartir');
+    Object.entries({ '--bg': fo.bg, '--t2': fo.t2, '--accInk': tinta(acc, fo.sup, false), '--accLinea': rgba(acc, 0.35) }).forEach(([k, v]) => cmp.style.setProperty(k, v));
+    cmp.style.backgroundImage = fondoCompartirUrl ? `linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)), url("${fondoCompartirUrl}")` : 'none';
+    $('cmpNombre').textContent = cfg.nombre || '';
+    $('cmpWeb').textContent = cfg.web || '';
+    const cl = $('cmpLogo');
+    cl.innerHTML = '';
+    if (logoUrl) { const img = new Image(); img.src = logoUrl; img.alt = ''; cl.append(img); }
+    else cl.textContent = (cfg.nombre || 'T').trim().slice(0, 1).toUpperCase();
 
     // Toque personal.
     const lb = $('logoBarra');
@@ -493,6 +742,7 @@
 
   function sincronizarControles() {
     $('nombre').value = cfg.nombre;
+    $('web').value = cfg.web || '';
     $('acento').value = cfg.acento;
     $('fDisp').value = cfg.fDisp;
     $('fBody').value = cfg.fBody;
@@ -506,7 +756,7 @@
   }
 
   // Control segmentado → clave de cfg que guarda.
-  const GRUPOS = { fondo: 'fondo', boton: 'boton', tarjeta: 'tarjeta', mayus: 'mayus', densidad: 'densidad', iconos: 'iconos', indicador: 'indicador', etiquetas: 'etiquetas', logoBarraOp: 'logoBarra', cta: 'cta' };
+  const GRUPOS = { fondo: 'fondo', boton: 'boton', tarjeta: 'tarjeta', mayus: 'mayus', densidad: 'densidad', juego: 'juego', iconos: 'iconos', dibujo: 'dibujo', indicador: 'indicador', etiquetas: 'etiquetas', logoBarraOp: 'logoBarra', graficaModo: 'graficaModo', bordes: 'bordes', brillo: 'brillo', cifras: 'cifras', figura: 'figura', pitido: 'pitido', cta: 'cta' };
 
   function segmentado(id, opciones, alCambiar) {
     const cont = $(id);
@@ -546,18 +796,40 @@
     iniciado = true;
 
     const nombresPreset = Object.fromEntries(Object.keys(PRESETS).map((k) => [k, k]));
-    segmentado('presets', nombresPreset, (k) => { cfg = { ...PRESETS[k] }; logoUrl = null; $('logo').value = ''; sincronizarControles(); document.querySelector(`#presets input[value="${k}"]`).checked = true; aplicar(); });
+    segmentado('presets', nombresPreset, (k) => { cfg = { ...PRESETS[k] }; logoUrl = null; fondoCompartirUrl = null; $('logo').value = ''; $('fondoCompartir').value = ''; sincronizarControles(); document.querySelector(`#presets input[value="${k}"]`).checked = true; aplicar(); });
     segmentado('fondo', Object.fromEntries(Object.entries(FONDOS).map(([k, v]) => [k, v.nombre])), (v) => { cfg.fondo = v; aplicar(); });
     segmentado('boton', BOTONES, (v) => { cfg.boton = v; aplicar(); });
     segmentado('tarjeta', TARJETAS, (v) => { cfg.tarjeta = v; aplicar(); });
     segmentado('mayus', SI_NO, (v) => { cfg.mayus = v === 'true'; aplicar(); });
     segmentado('densidad', DENSIDAD, (v) => { cfg.densidad = v; aplicar(); });
+    segmentado('juego', NOMBRES_JUEGO, (v) => { cfg.juego = v; aplicar(); });
     segmentado('iconos', ESTILOS_ICONO, (v) => { cfg.iconos = v; aplicar(); });
-    document.querySelectorAll('#iconos span').forEach((s) => {
-      const estilo = s.previousElementSibling.value;
-      s.insertAdjacentHTML('afterbegin', `<span class="iconos">${Object.keys(ICONOS).map((n) => svgIcono(n, estilo, 18)).join('')}</span>&nbsp;`);
-      s.style.gap = '8px';
+    for (const [grupo, attr] of [['juego', 'data-muestra-juego'], ['iconos', 'data-muestra-trazo']]) {
+      document.querySelectorAll(`#${grupo} label > span`).forEach((s) => {
+        s.insertAdjacentHTML('afterbegin', `<span class="iconos" ${attr}="${s.previousElementSibling.value}"></span>&nbsp;`);
+        s.style.gap = '8px';
+      });
+    }
+    segmentado('dibujo', LADOS, (v) => { cfg.dibujo = v; aplicar(); });
+    segmentado('figura', FIGURAS, (v) => { cfg.figura = v; aplicar(); });
+    segmentado('graficaModo', MODOS_GRAFICA, (v) => { cfg.graficaModo = v; aplicar(); });
+    segmentado('bordes', BORDES, (v) => { cfg.bordes = v; aplicar(); });
+    segmentado('brillo', SI_NO, (v) => { cfg.brillo = v === 'true'; aplicar(); });
+    segmentado('cifras', CIFRAS, (v) => { cfg.cifras = v; aplicar(); });
+    segmentado('pitido', Object.fromEntries(Object.entries(PITIDOS).map(([k, p]) => [k, p.nombre])), (v) => { cfg.pitido = v; aplicar(); sonarPitidos(v); });
+    $('escuchar').addEventListener('click', () => sonarPitidos(cfg.pitido));
+    $('graficaColor').addEventListener('input', (e) => { cfg.graficaColor = e.target.value; aplicar(); });
+    $('web').addEventListener('input', (e) => { cfg.web = e.target.value; aplicar(); });
+    $('fondoCompartir').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (fondoCompartirUrl) URL.revokeObjectURL(fondoCompartirUrl);
+      fondoCompartirUrl = f ? URL.createObjectURL(f) : null;
+      aplicar();
     });
+    segmentado('vistas', VISTAS, (v) => { vista = v; mostrarVista(); });
+    document.querySelector('#vistas input[value="registro"]').checked = true;
+    dibujarGraficas();
+    mostrarVista();
     segmentado('indicador', INDICADORES, (v) => { cfg.indicador = v; aplicar(); });
     segmentado('etiquetas', ETIQUETAS, (v) => { cfg.etiquetas = v; aplicar(); });
     segmentado('logoBarraOp', SI_NO, (v) => { cfg.logoBarra = v === 'true'; aplicar(); });
@@ -594,7 +866,15 @@
         boton: cfg.boton,
         tarjeta: cfg.tarjeta,
         espaciado: cfg.densidad,
-        menu: { iconos: cfg.iconos, pestanaActiva: cfg.indicador, nombres: cfg.etiquetas },
+        dibujoEjercicio: cfg.dibujo,
+        figuraPorDefecto: cfg.figura,
+        colorGraficas: cfg.graficaModo === 'propio' ? cfg.graficaColor : null,
+        bordes: cfg.bordes,
+        brilloBoton: cfg.brillo,
+        tamanoCifras: cfg.cifras,
+        pitidoDescanso: cfg.pitido,
+        compartir: { web: (cfg.web || '').trim() },
+        menu: { juegoIconos: cfg.juego, trazoIconos: cfg.iconos, pestanaActiva: cfg.indicador, nombres: cfg.etiquetas },
         logoEnSesion: cfg.logoBarra,
         textoBoton: cfg.cta
       };
@@ -603,7 +883,7 @@
       a.href = url; a.download = 'marca.json'; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
-    $('restablecer').addEventListener('click', () => { cfg = { ...BASE }; logoUrl = null; $('logo').value = ''; sincronizarControles(); aplicar(); });
+    $('restablecer').addEventListener('click', () => { cfg = { ...BASE }; logoUrl = null; fondoCompartirUrl = null; $('logo').value = ''; $('fondoCompartir').value = ''; sincronizarControles(); aplicar(); });
 
     // Controles de la pantalla simulada.
     for (let v = 0; v <= 4; v++) {
