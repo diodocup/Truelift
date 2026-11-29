@@ -289,8 +289,7 @@
     <div class="grupo">
       <h2>Funciones</h2>
       <div class="campo"><span>Nutrición</span><div class="seg" id="nutricion"></div></div>
-      <div class="campo"><span>El cliente puede editar la rutina</span><div class="seg" id="editarRutina"></div></div>
-      <p class="nota">Sin nutrición desaparece su pestaña. Con la rutina bloqueada, el cliente entrena lo que le preparas pero no puede cambiarla.</p>
+      <p class="nota">Sin nutrición desaparece su pestaña.</p>
     </div>
 
     <div class="grupo">
@@ -404,7 +403,7 @@
       <div class="pantalla" id="pProgreso" hidden>
         <div class="pg-barra">
           <span class="pg-tit">5 días Torso-Pierna</span>
-          <button class="icbtn" id="editarRutinaBtn" type="button" aria-label="Cambiar nombre de la rutina"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.2L15.5 5.5l3 3L8.2 18.8zM13.5 7.5l3 3"/></svg></button>
+          <button class="icbtn" type="button" aria-label="Cambiar nombre de la rutina"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.2L15.5 5.5l3 3L8.2 18.8zM13.5 7.5l3 3"/></svg></button>
           <span style="flex:1"></span>
           <button class="icbtn" type="button" aria-label="Ajustes de progreso"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4"/></svg></button>
         </div>
@@ -635,7 +634,7 @@
     document.querySelectorAll('[data-muestra-trazo]').forEach((s) => { s.innerHTML = NOMBRES_ICONO.map((n) => svgIcono(n, cfg.juego, s.dataset.muestraTrazo, 18)).join(''); });
   }
 
-  const BASE = { nombre: 'TrueLift', acento: '#A3E020', fondo: 'oscuro', fDisp: 'Saira Condensed', fBody: 'Instrument Sans', fMono: 'IBM Plex Mono', mayus: true, radio: 16, boton: 'relleno', tarjeta: 'borde', densidad: 'normal', juego: 'clasico', iconos: 'lineal', dibujo: 'izquierda', indicador: 'pildora', etiquetas: 'siempre', logoBarra: false, cta: 'registrar', graficaModo: 'marca', graficaColor: '#6FA8DC', bordes: 'finos', brillo: false, cifras: 'normal', figura: 'hombre', pitido: 'clasico', web: 'www.truelift.es', nutricion: true, editarRutina: true };
+  const BASE = { nombre: 'TrueLift', acento: '#A3E020', fondo: 'oscuro', fDisp: 'Saira Condensed', fBody: 'Instrument Sans', fMono: 'IBM Plex Mono', mayus: true, radio: 16, boton: 'relleno', tarjeta: 'borde', densidad: 'normal', juego: 'clasico', iconos: 'lineal', dibujo: 'izquierda', indicador: 'pildora', etiquetas: 'siempre', logoBarra: false, cta: 'registrar', graficaModo: 'marca', graficaColor: '#6FA8DC', bordes: 'finos', brillo: false, cifras: 'normal', figura: 'hombre', pitido: 'clasico', web: 'www.truelift.es', nutricion: true };
   const PRESETS = {
     'TrueLift': BASE,
     'Fuerza clásica': { ...BASE, nombre: 'Hierro', acento: '#FF6A2B', fondo: 'calido', fDisp: 'Bebas Neue', fBody: 'Barlow', fMono: 'Roboto Mono', radio: 4, tarjeta: 'plana', juego: 'deportivo', iconos: 'geometrico', indicador: 'bloque', densidad: 'compacta', logoBarra: true, bordes: 'marcados', cifras: 'enorme', pitido: 'grave', web: '@tu_cuenta' },
@@ -705,7 +704,6 @@
     });
     pintarMuestrasIconos();
     document.querySelectorAll('[data-ico=nutricion]').forEach((s) => { s.parentElement.hidden = cfg.nutricion === false; });
-    $('editarRutinaBtn').hidden = cfg.editarRutina === false;
 
     // Imagen para compartir: siempre con la paleta oscura, como en la app.
     const fo = f.claro ? FONDOS.oscuro : f;
@@ -765,7 +763,7 @@
   }
 
   // Control segmentado → clave de cfg que guarda.
-  const GRUPOS = { fondo: 'fondo', boton: 'boton', tarjeta: 'tarjeta', mayus: 'mayus', densidad: 'densidad', juego: 'juego', iconos: 'iconos', dibujo: 'dibujo', indicador: 'indicador', etiquetas: 'etiquetas', logoBarraOp: 'logoBarra', graficaModo: 'graficaModo', bordes: 'bordes', brillo: 'brillo', cifras: 'cifras', figura: 'figura', pitido: 'pitido', nutricion: 'nutricion', editarRutina: 'editarRutina', cta: 'cta' };
+  const GRUPOS = { fondo: 'fondo', boton: 'boton', tarjeta: 'tarjeta', mayus: 'mayus', densidad: 'densidad', juego: 'juego', iconos: 'iconos', dibujo: 'dibujo', indicador: 'indicador', etiquetas: 'etiquetas', logoBarraOp: 'logoBarra', graficaModo: 'graficaModo', bordes: 'bordes', brillo: 'brillo', cifras: 'cifras', figura: 'figura', pitido: 'pitido', nutricion: 'nutricion', cta: 'cta' };
 
   function segmentado(id, opciones, alCambiar) {
     const cont = $(id);
@@ -825,7 +823,6 @@
     segmentado('bordes', BORDES, (v) => { cfg.bordes = v; aplicar(); });
     segmentado('brillo', SI_NO, (v) => { cfg.brillo = v === 'true'; aplicar(); });
     segmentado('nutricion', SI_NO, (v) => { cfg.nutricion = v === 'true'; aplicar(); });
-    segmentado('editarRutina', SI_NO, (v) => { cfg.editarRutina = v === 'true'; aplicar(); });
     segmentado('cifras', CIFRAS, (v) => { cfg.cifras = v; aplicar(); });
     segmentado('pitido', Object.fromEntries(Object.entries(PITIDOS).map(([k, p]) => [k, p.nombre])), (v) => { cfg.pitido = v; aplicar(); sonarPitidos(v); });
     $('escuchar').addEventListener('click', () => sonarPitidos(cfg.pitido));
@@ -884,7 +881,7 @@
         brilloBoton: cfg.brillo,
         tamanoCifras: cfg.cifras,
         pitidoDescanso: cfg.pitido,
-        funciones: { nutricion: cfg.nutricion !== false, editarRutina: cfg.editarRutina !== false },
+        funciones: { nutricion: cfg.nutricion !== false },
         compartir: { web: (cfg.web || '').trim() },
         menu: { juegoIconos: cfg.juego, trazoIconos: cfg.iconos, pestanaActiva: cfg.indicador, nombres: cfg.etiquetas },
         logoEnSesion: cfg.logoBarra,
