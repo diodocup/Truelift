@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-01T23:57:22.151Z",
+  "actualizado": "2026-12-04T06:00:23.844Z",
   "android": {
     "nota": 4.7,
     "total": 26
@@ -16,24 +16,6 @@
       "estrellas": 5,
       "texto": "¡Me parece una obra maestra! De gran ayuda para entrenar sin necesitar hojas de cálculo externas. ¡La recomiendo sin duda!",
       "fecha": "2026-11-26",
-      "idioma": "es"
-    },
-    {
-      "id": "as:14704347692",
-      "tienda": "ios",
-      "autor": "cañadadelhoyense",
-      "estrellas": 5,
-      "texto": "Muy buena app para entrenar. Una aplicación sencilla, intuitiva y muy cómoda para llevar el seguimiento de los entrenamientos en el gimnasio. Permite registrar los ejercicios y ver tu progresión de forma clara, lo que ayuda mucho a mantener la motivación y seguir mejorando. Muy recomendable si entrenas fuerza y quieres tener todo organizado.",
-      "fecha": "2026-10-24",
-      "idioma": "es"
-    },
-    {
-      "id": "as:14673924632",
-      "tienda": "ios",
-      "autor": "Pakobellon",
-      "estrellas": 5,
-      "texto": "Muy buena aplicación para progresar en el gimnasio, la llevo utilizando hará más o menos un mes y cada vez me gusta más.",
-      "fecha": "2026-10-16",
       "idioma": "es"
     },
     {
