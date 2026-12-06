@@ -119,23 +119,18 @@ fotograma de portada en `.jpg`). Se reproducen en bucle y sin sonido solo mientr
 el botón de altavoz activa el sonido de uno (y silencia el otro). Con movimiento reducido no
 arrancan solos y muestran los controles nativos. Los vídeos están grabados en español.
 
-## TrueLift Escritorio
+## TrueLift Coach y Escritorio (retirados)
 
-La sección `#escritorio` presenta la versión para ordenador (`escritorio/`, ver su `LEEME.md`): un
-visor de la app. La persona importa la copia de seguridad y consulta en grande sus métricas (alguna
-vista que no está en el móvil), su nutrición, sus informes y su rutina. **No edita ni exporta nada
-que la app cobre**: la rutina, la dieta y los registros solo se cambian en la app, que es la que
-manda. El botón del hero lleva a esa sección.
+TrueLift Coach y TrueLift Escritorio se retiraron de la web el 06/12/2026 para no exponer el motor de
+la app. `coach/` y `escritorio/` solo conservan:
+
+- `index.html`: aviso «No disponible por el momento» para quien llegue por un enlace antiguo.
+- `sw.js`: service worker que borra la caché antigua y se da de baja en los navegadores que ya
+  tenían la página guardada. No borrarlo: es la dirección que esos navegadores consultan.
+
+El código completo se guarda fuera de este repositorio, en una copia local del autor.
 
 El informe mensual es PRO en la app: la comparativa y la lista de Gratis no lo incluyen.
-
-La web no ofrece copias de ejemplo para descargar. La copia de pruebas del escritorio es
-`escritorio/tests/fixtures/copia_truelift_2026-11-06.json`: el mismo historial que el modo DEMO de la
-app (`assets/demo/historial_demo.json` en App-PRO). La usan las pruebas del escritorio
-(`progreso-fase.test.mjs`, `nutricion-esc.test.mjs` y el recorrido e2e de Nutrición, entre otras).
-
-TrueLift Coach se ha retirado de la web: `coach/index.html` solo redirige a `escritorio/`. El resto
-de `coach/` se conserva porque el escritorio carga de ahí su motor y sus estilos.
 
 ## Nutrición: calorías, macros y menú con IA
 

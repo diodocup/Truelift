@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>TrueLift · Configurador de marca</title>
-<link rel="icon" type="image/png" href="../coach/media/icono.png">
+<link rel="icon" type="image/png" href="../Icono%20PRO.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Bebas+Neue&family=Oswald:wght@500;600&family=Barlow+Condensed:wght@600;700&family=Anton&family=Space+Grotesk:wght@500;700&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Mono:wght@400;700&family=Roboto+Mono:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
@@ -343,7 +343,7 @@
 
         <div class="p-cuerpo">
           <div class="ej">
-            <div class="miniatura"><img id="figuraEj" src="../escritorio/media/repdb/hombre/db-bench-press-peak.webp" alt="Figura del press banca con mancuernas"></div>
+            <div class="miniatura"><img id="figuraEj" src="media/figura-hombre.webp" alt="Figura del press banca con mancuernas"></div>
             <div class="ej-tx">
               <small>EJERCICIO 1/4</small>
               <b>Press banca con mancuernas</b>
@@ -692,7 +692,7 @@
       for (const [k, v] of Object.entries(vars)) p.style.setProperty(k, v);
       Object.assign(p.dataset, { tarjeta: cfg.tarjeta, boton: cfg.boton, dibujo: cfg.dibujo, brillo: String(cfg.brillo) });
     });
-    $('figuraEj').src = `../escritorio/media/repdb/${cfg.figura === 'mujer' ? 'mujer' : 'hombre'}/db-bench-press-peak.webp`;
+    $('figuraEj').src = `media/figura-${cfg.figura === 'mujer' ? 'mujer' : 'hombre'}.webp`;
     $('graficaColor').value = /^#[0-9a-f]{6}$/i.test(cfg.graficaColor) ? cfg.graficaColor : '#6FA8DC';
     $('graficaColor').disabled = cfg.graficaModo !== 'propio';
 
