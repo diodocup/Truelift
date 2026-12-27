@@ -653,6 +653,13 @@ h3 {
   margin: 10px -6px -6px;
 }
 
+.review-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--faint);
+}
+
 /* Área táctil de 24px con un punto visible de 6px. */
 .review-dot {
   display: grid;

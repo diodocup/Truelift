@@ -118,8 +118,8 @@ const portugueseTranslations = {
 
   "Privacidad y sin publicidad": "Privacidade e sem publicidade",
   "Cero publicidad": "Zero publicidade",
-  "Ni banners, ni vídeos, ni rastreadores. Nada interrumpe tu entrenamiento.": "Nem banners, nem vídeos, nem rastreadores. Nada interrompe seu treino.",
-  "Instala y entrena. No pedimos tu nombre, tu email ni nada de ti.": "Instale e treine. Não pedimos seu nome, seu e-mail nem nada sobre você.",
+  "Ni banners ni vídeos. Nada interrumpe tu entrenamiento.": "Nem banners, nem vídeos. Nada interrompe seu treino.",
+  "Instala y entrena. No hay que registrarse ni dar tu email.": "Instale e treine. Sem cadastro e sem precisar informar seu e-mail.",
   "Tus datos, en tu móvil": "Seus dados, no seu celular",
   "Tu rutina y tu historial se procesan en tu dispositivo y el desarrollador no puede consultarlos.": "Sua rotina e seu histórico são processados no seu dispositivo e o desenvolvedor não pode consultá-los.",
 
