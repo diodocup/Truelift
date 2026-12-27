@@ -19,7 +19,7 @@
     <meta property="og:image:alt" content="TrueLift, aplicación de entrenamiento de fuerza con progresión automática">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="../styles.css?v=20261227-1">
-    <link rel="stylesheet" href="nutricion.css?v=20261227-1">
+    <link rel="stylesheet" href="../guias.css?v=20261227-1">
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body>
@@ -42,11 +42,14 @@
     <main>
       <section class="section guia-inicio" id="opciones" aria-labelledby="guia-titulo">
         <div class="section-inner">
-          <p class="guia-kicker">Guía de nutrición <span class="tag-pro">PRO</span></p>
+          <nav class="guia-cambio" aria-label="Guías de TrueLift">
+            <a href="../entrenamiento/">Entrenamiento</a>
+            <a href="./" aria-current="page">Nutrición</a>
+          </nav>
           <h1 id="guia-titulo">¿Cómo quieres llevar tu nutrición?</h1>
           <p class="guia-lede">
             Tú te pesas cada mañana y la app ajusta el plan según tu báscula.
-            Lo demás depende de cuánto quieras implicarte, de menos a más.
+            Lo demás depende de cuánto quieras implicarte, de menos a más. La nutrición es parte de PRO.
           </p>
           <p class="guia-ayuda solo-js">¿No lo tienes claro? <a href="#test">Responde tres preguntas</a>.</p>
 
@@ -418,7 +421,8 @@
       </div>
     </footer>
 
-    <script src="nutricion.js?v=20261227-1"></script>
+    <script src="test.js?v=20261227-1"></script>
+    <script src="../guias.js?v=20261227-1"></script>
     <script src="../atribucion-tiendas.js?v=20260925-2" defer></script>
   </body>
 </html>

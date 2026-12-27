@@ -1,5 +1,6 @@
-// Guía de nutrición: abrir una opción cada vez, test de tres preguntas y botón
-// de descarga según el móvil. No guarda ni envía nada.
+// Guías de entrenamiento y nutrición: abrir una opción cada vez, test y botón de
+// descarga según el móvil. No guarda ni envía nada.
+// Lo que recomienda el test está en el test.js de cada guía (recomendarGuia).
 (function () {
   "use strict";
 
@@ -52,44 +53,10 @@
   const test = document.querySelector("[data-test]");
   const resultado = document.querySelector("[data-resultado]");
 
-  function recomendar({ parecido, contar, entreno }) {
-    if (contar === "nada" && parecido === "si") {
-      return {
-        id: "sin-contar",
-        titulo: "Sin contar calorías",
-        porque: "Comes parecido y no quieres contar: es justo para lo que está pensada. Pésate, come como siempre y deja que la revisión semanal te diga si hay que mover algo.",
-        extra: entreno === "si"
-          ? "Comer más los días de entreno necesita un objetivo de calorías. Empieza por aquí y, si más adelante te apetece, cambias."
-          : ""
-      };
-    }
-    const extra = entreno === "si"
-      ? 'Cuando le hayas cogido el ritmo, activa el extra de <a href="#ciclado">más hidratos los días de entreno</a>.'
-      : "";
-    if (contar === "apuntar") {
-      return {
-        id: "registro",
-        titulo: "Apuntando lo que comes",
-        porque: parecido === "si"
-          ? "Como repites mucho, apuntarás rápido: copias las comidas de otro día y listo. A cambio sabrás si comes lo previsto."
-          : "Como cada día es distinto, apuntarlo es la mejor forma de saber si comes lo previsto.",
-        extra
-      };
-    }
-    return {
-      id: "objetivo",
-      titulo: "Con un objetivo de calorías",
-      porque: contar === "nada"
-        ? "Ir sin contar funciona cuando comes parecido. Como lo tuyo cambia de un día a otro, te irá mejor una cifra como guía. No tienes que apuntar nada."
-        : "Tienes una cifra diaria y su reparto en comidas como referencia, sin tener que apuntar lo que comes.",
-      extra
-    };
-  }
-
   test?.addEventListener("change", () => {
     const r = Object.fromEntries(new FormData(test));
-    if (!r.parecido || !r.contar || !r.entreno) return;
-    const { id, titulo, porque, extra } = recomendar(r);
+    if (Object.keys(r).length < test.querySelectorAll("fieldset").length) return;
+    const { id, titulo, porque, extra } = window.recomendarGuia(r);
     resultado.innerHTML =
       `<p>Empieza por aquí:</p><h3>${titulo}</h3><p>${porque}</p>` +
       (extra ? `<p>${extra}</p>` : "") +
