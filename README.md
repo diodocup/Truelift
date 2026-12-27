@@ -171,7 +171,8 @@ en móvil). Los datos salen de `valoraciones.json`, que **no se edita a mano**:
   `.github/scripts/actualizar-valoraciones.mjs` y hace commit solo si algo cambió.
   También se puede lanzar a mano desde *Actions > Valoraciones de las tiendas > Run workflow*.
 - Solo se publican reseñas con texto y de **4 o 5 estrellas**. Las de 1-3 estrellas
-  nunca llegan a la web.
+  nunca llegan a la web. La tarjeta lo dice («Selección de reseñas públicas de 4 y 5 estrellas»):
+  no quitar ese texto mientras exista el filtro.
 - Para retirar una reseña concreta, copia su `id` de `valoraciones.json` a la lista
   `ocultar` de `valoraciones-config.json`. Ahí también se ajustan `minEstrellas` y
   `minCaracteres`.

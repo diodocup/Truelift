@@ -11,6 +11,7 @@
   const rotador = bloque.querySelector("[data-review-rotator]");
   const visor = bloque.querySelector("[data-review-viewport]");
   const puntos = bloque.querySelector("[data-review-dots]");
+  const nota = bloque.querySelector("[data-review-note]");
 
   const INTERVALO = 6500;
   const MAX_RESENAS = 12;
@@ -27,19 +28,22 @@
       valoraciones: (n) => `${n} ${n === 1 ? "valoración" : "valoraciones"}`,
       estrellas: (n) => `${n} de 5 estrellas`,
       resena: (i, n) => `Reseña ${i} de ${n}`,
-      anonimo: "Usuario"
+      anonimo: "Usuario",
+      seleccion: "Selección de reseñas públicas de 4 y 5 estrellas."
     },
     en: {
       valoraciones: (n) => `${n} ${n === 1 ? "rating" : "ratings"}`,
       estrellas: (n) => `${n} out of 5 stars`,
       resena: (i, n) => `Review ${i} of ${n}`,
-      anonimo: "User"
+      anonimo: "User",
+      seleccion: "A selection of public 4 and 5-star reviews."
     },
     "pt-BR": {
       valoraciones: (n) => `${n} ${n === 1 ? "avaliação" : "avaliações"}`,
       estrellas: (n) => `${n} de 5 estrelas`,
       resena: (i, n) => `Avaliação ${i} de ${n}`,
-      anonimo: "Usuário"
+      anonimo: "Usuário",
+      seleccion: "Seleção de avaliações públicas de 4 e 5 estrelas."
     }
   };
 
@@ -138,6 +142,9 @@
       }
       return tarjeta;
     });
+    // Solo se publican reseñas de 4 y 5 estrellas (valoraciones-config.json) y hay
+    // que decirlo: enseñar solo las buenas sin avisar sería engañoso.
+    if (nota) nota.textContent = t.seleccion;
     rotador.hidden = !tarjetas.length;
     puntos.hidden = tarjetas.length < 2;
     mostrar(Math.min(actual, Math.max(0, tarjetas.length - 1)));

@@ -120,8 +120,8 @@ const englishTranslations = {
 
   "Privacidad y sin publicidad": "Privacy and no advertising",
   "Cero publicidad": "Zero advertising",
-  "Ni banners, ni vídeos, ni rastreadores. Nada interrumpe tu entrenamiento.": "No banners, videos or trackers. Nothing interrupts your training.",
-  "Instala y entrena. No pedimos tu nombre, tu email ni nada de ti.": "Install it and train. We do not ask for your name, your email or anything about you.",
+  "Ni banners ni vídeos. Nada interrumpe tu entrenamiento.": "No banners, no videos. Nothing interrupts your training.",
+  "Instala y entrena. No hay que registrarse ni dar tu email.": "Install it and train. No sign-up and no email needed.",
   "Tus datos, en tu móvil": "Your data stays on your phone",
   "Tu rutina y tu historial se procesan en tu dispositivo y el desarrollador no puede consultarlos.": "Your routine and history are processed on your device and the developer cannot access them.",
 
