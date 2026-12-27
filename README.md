@@ -51,6 +51,21 @@ de relojes van **como texto** en la tipografía de la web, no como logotipos: no
 compatibilidad no sugiere colaboración y no depende de las normas de uso de logotipos de cada
 fabricante (Apple, por ejemplo, no permite usar su manzana). El aviso de marcas va al pie de la sección.
 
+## Guía de nutrición
+
+`nutricion/` (truelift.es/nutricion/) es una página aparte que explica las formas de llevar la nutrición, de
+menos a más: sin contar calorías, con un objetivo, apuntando lo que comes y el extra de hidratos los días de
+entreno. Usa `styles.css` y añade `nutricion.css` y `nutricion.js`; no carga `script.js`.
+
+- Cada opción tiene su enlace directo, que la abre: `#sin-contar`, `#objetivo`, `#registro`, `#ciclado`.
+- Sin JavaScript se ven las cuatro opciones abiertas y desaparece el test.
+- **Solo está en español.** El enlace de la portada lleva `data-only-langs="es"` y `script.js` lo oculta en EN y
+  PT-BR. Si se traduce, hay que quitar ese atributo y añadir la frase del enlace a los dos ficheros de traducción.
+- Como en el resto de textos para el usuario, no se dan umbrales, porcentajes ni plazos del algoritmo.
+- Las capturas `capturas/es/guia-*.jpg` no son del móvil: salen del código de la app (2.2.0) con los datos de su
+  demo. La de la revisión con ajuste (`guia-ajuste`, `guia-opciones`) usa esa demo en alimentación habitual, con
+  los pesajes algo por encima de lo previsto y menos pasos, para que proponga un cambio.
+
 ## Precios
 
 **En la web no se publican precios.** La sección de planes indica solo las modalidades de pago

@@ -510,6 +510,11 @@ function setPageLanguage(language, { updateUrl = false } = {}) {
     link.setAttribute("download", manualFile);
   });
 
+  // Contenido que solo existe en algunos idiomas (p. ej. el enlace a la guía de nutrición).
+  document.querySelectorAll("[data-only-langs]").forEach((element) => {
+    element.hidden = !element.dataset.onlyLangs.split(/\s+/).includes(selectedLanguage);
+  });
+
   setScreenshotLanguage(selectedLanguage);
 
   try {
