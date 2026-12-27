@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Guías de TrueLift (truelift.es/entrenamiento/ y truelift.es/nutricion/)
-   Se apoya en styles.css: aquí solo va lo propio de las guías. Lo que es PRO
-   lleva números y rótulos en oro; lo gratuito (.is-gratis), en neutro. El lima
-   queda para lo que se puede tocar y para lo que está elegido.
+   Guías de TrueLift. De momento solo la de nutrición (truelift.es/nutricion/).
+   Se apoya en styles.css: aquí solo va lo propio de las guías. La nutrición es
+   PRO, así que los números y rótulos van en oro; el lima queda para lo que se
+   puede tocar y para lo que está elegido.
    ========================================================================== */
 
 /* Sin JavaScript se ven todas las opciones abiertas y no hay test. */
@@ -16,33 +16,6 @@ html:not(.js) .solo-js {
 
 .guia-inicio > .section-inner {
   padding: 60px 0 88px;
-}
-
-/* Para pasar de una guía a la otra. */
-.guia-cambio {
-  display: inline-flex;
-  gap: 4px;
-  margin: 0 0 26px;
-  padding: 4px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-}
-
-.guia-cambio a {
-  padding: 9px 16px;
-  border-radius: 999px;
-  color: var(--muted);
-  font: 700 14px var(--sans);
-  text-decoration: none;
-}
-
-.guia-cambio a:hover {
-  color: var(--text);
-}
-
-.guia-cambio a[aria-current] {
-  background: rgba(168, 238, 25, 0.12);
-  color: var(--lime);
 }
 
 .guia-inicio h1 {
@@ -158,11 +131,6 @@ html:not(.js) .solo-js {
   font-size: 12px;
 }
 
-.op-card.is-gratis .op-num {
-  border-color: var(--line-strong);
-  color: var(--bright);
-}
-
 .op-titulo {
   font: 800 21px var(--sans);
   line-height: 1.15;
@@ -197,10 +165,6 @@ html:not(.js) .solo-js {
 .op-dato b {
   color: var(--text);
   font-weight: 700;
-}
-
-.op-dato b.is-pro {
-  color: var(--gold);
 }
 
 .op-panel {
@@ -319,15 +283,6 @@ html:not(.js) .solo-js {
 
 .op-para strong {
   color: var(--gold);
-}
-
-.is-gratis .op-dia li::before,
-.is-gratis .op-para strong {
-  color: var(--bright);
-}
-
-.op-panel.is-gratis .op-para {
-  background: var(--surface);
 }
 
 .op-ruta {
@@ -499,37 +454,6 @@ html:not(.js) .solo-js {
   stroke: var(--line-strong);
 }
 
-/* Entrenamiento: una barra por sesión y un punto por serie. */
-.g-antes,
-.l-antes {
-  fill: #59614f;
-  background: #59614f;
-}
-
-.g-hoy,
-.l-hoy {
-  fill: var(--lime);
-  background: var(--lime);
-}
-
-.g-ultimo {
-  fill: none;
-  stroke: var(--bright);
-  stroke-width: 1.5;
-  stroke-dasharray: 4 4;
-}
-
-.g-si {
-  fill: var(--bright);
-}
-
-.g-no {
-  fill: none;
-  stroke: var(--bright);
-  stroke-width: 1.5;
-}
-
-/* Nutrición: pesajes, tendencia y ritmo previsto. */
 
 .g-plan {
   fill: none;
@@ -596,25 +520,6 @@ html:not(.js) .solo-js {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.l-antes,
-.l-hoy {
-  width: 11px;
-  height: 14px;
-  border-radius: 3px 3px 0 0;
-}
-
-.l-si,
-.l-no {
-  width: 10px;
-  height: 10px;
-  border: 1.5px solid var(--bright);
-  border-radius: 99px;
-}
-
-.l-si {
-  background: var(--bright);
 }
 
 .l-punto {

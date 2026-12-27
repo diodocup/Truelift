@@ -1,4 +1,4 @@
-// Guías de entrenamiento y nutrición: abrir una opción cada vez, test y botón de
+// Guías de TrueLift: abrir una opción cada vez, test y botón de
 // descarga según el móvil. No guarda ni envía nada.
 // Lo que recomienda el test está en el test.js de cada guía (recomendarGuia).
 (function () {
