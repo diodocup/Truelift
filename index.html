@@ -7,7 +7,7 @@
     <title>TrueLift | Entrenamiento de fuerza y progresión automática</title>
     <meta
       name="description"
-      content="App de fuerza e hipertrofia con métricas avanzadas gratis: rendimiento, nivel por ejercicio y por grupo muscular, 1RM estimado y volumen semanal. Con PRO, decide cuánto peso cargar en cada serie. Sin anuncios, sin cuenta y offline."
+      content="App de fuerza e hipertrofia con métricas avanzadas gratis: rendimiento, nivel de fuerza, 1RM estimado y volumen semanal. Con PRO, decide cuánto peso cargar en cada serie y lleva tu nutrición, con registro de comidas. Sin anuncios, sin cuenta y offline."
     >
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#050705">
@@ -60,7 +60,7 @@
             "downloadUrl": "https://play.google.com/store/apps/details?id=es.rubensoro.truelift",
             "sameAs": ["https://play.google.com/store/apps/details?id=es.rubensoro.truelift", "https://apps.apple.com/es/app/truelift-programaci%C3%B3n-fuerza/id6803201895"],
             "image": "https://truelift.es/Icono%20PRO.png",
-            "description": "Aplicación de entrenamiento de fuerza e hipertrofia con progresión automática, autorregulación y funcionamiento offline.",
+            "description": "Aplicación de entrenamiento de fuerza e hipertrofia con progresión automática, autorregulación, nutrición con registro de comidas y funcionamiento offline.",
             "applicationCategory": "HealthApplication",
             "applicationSubCategory": "Entrenamiento de fuerza e hipertrofia",
             "operatingSystem": "Android 7.0 o posterior, iOS 15.0 o posterior",
@@ -79,7 +79,7 @@
     </script>
     <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="fonts/jetbrainsmono-latin.woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=20261227-3">
+    <link rel="stylesheet" href="styles.css?v=20261227-4">
   </head>
   <body>
     <header class="site-header">
@@ -93,6 +93,7 @@
         <a href="#planes">Planes</a>
         <a href="#nutricion">Nutrición</a>
         <a href="#temporada">Planificador</a>
+        <a href="#widgets">Widgets</a>
         <a href="#capturas">Capturas</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -132,6 +133,19 @@
               </div>
             </div>
 
+            <a class="season-strip food-strip" href="#registro-comidas">
+              <span class="food-strip-widgets" aria-hidden="true">
+                <img src="capturas/es/widget-comidas.webp" data-shot="widget-comidas" data-shot-ext="webp" alt="" width="524" height="713" decoding="async">
+                <img src="capturas/es/widget-semana.webp" data-shot="widget-semana" data-shot-ext="webp" alt="" width="632" height="410" decoding="async">
+              </span>
+              <span class="season-strip-copy">
+                <span class="season-strip-kicker">Novedad · Registro de comidas <span class="tag-pro">PRO</span></span>
+                <span class="season-strip-title">Apunta lo que comes en segundos</span>
+                <span class="food-strip-note">Y dos widgets nuevos para Android</span>
+              </span>
+              <span class="watch-strip-arrow" aria-hidden="true">→</span>
+            </a>
+
             <a class="watch-strip" href="#reloj">
               <span class="watch-strip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l.6-3h4.8l.6 3M9 18l.6 3h4.8l.6-3"/><path d="M12 9.5V12l1.5 1.5"/></svg></span>
               <span class="watch-strip-copy">
@@ -145,14 +159,14 @@
               <span class="watch-strip-arrow" aria-hidden="true">→</span>
             </a>
 
-            <a class="season-strip" href="#temporada">
+            <a class="season-strip is-secondary" href="#temporada">
               <span class="season-strip-bodies" aria-hidden="true">
                 <img src="capturas/temporada/cuerpo-inicial.jpg" alt="" width="381" height="586" decoding="async">
                 <span class="season-strip-to">→</span>
                 <img src="capturas/temporada/cuerpo-final.jpg" alt="" width="381" height="586" decoding="async">
               </span>
               <span class="season-strip-copy">
-                <span class="season-strip-kicker">Novedad · Planificador de temporada <span class="tag-pro">PRO</span></span>
+                <span class="season-strip-kicker">Planificador de temporada <span class="tag-pro">PRO</span></span>
                 <span class="season-strip-title">Mira cómo acabarás antes de empezar</span>
               </span>
               <span class="watch-strip-arrow" aria-hidden="true">→</span>
@@ -205,7 +219,7 @@
         <div class="section-inner" data-reveal>
           <div class="section-head is-pro">
             <span class="num">01</span>
-            <span class="label">Reloj conectado · novedad</span>
+            <span class="label">Reloj conectado</span>
             <span class="tag-pro">PRO</span>
             <span class="rule" aria-hidden="true"></span>
           </div>
@@ -451,9 +465,30 @@
             </div>
           </div>
 
+          <div class="celebrate weekly" aria-labelledby="weekly-title">
+            <div class="celebrate-copy">
+              <p class="sub-kicker is-lime">Informe semanal · novedad <span class="tag-free">Gratis</span></p>
+              <h3 id="weekly-title">Tu semana de entreno, pintada sobre tu cuerpo.</h3>
+              <p>
+                A un lado, lo que pedía tu rutina. Al otro, lo que has entrenado. De un vistazo ves qué músculos
+                van al día y a cuáles les ha faltado trabajo.
+              </p>
+              <ul class="check-list">
+                <li>Los días que has entrenado, tus récords y las series de cada grupo muscular.</li>
+                <li>Al guardar cada sesión, un mapa muscular con lo que acabas de trabajar.</li>
+                <li>Y con PRO, el informe mensual pinta también el mes entero y te lo resume para compartir.</li>
+              </ul>
+            </div>
+            <div class="phone-single">
+              <div class="device">
+                <img src="capturas/es/informe-semanal.jpg" data-shot="informe-semanal" alt="Informe semanal con dos figuras del cuerpo: los músculos que pedía tu rutina y los que has entrenado, con las series de cada grupo" width="800" height="1610" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+
           <div class="celebrate" aria-labelledby="celebrate-title">
             <div class="celebrate-copy">
-              <p class="sub-kicker is-lime">Récords y niveles · novedad</p>
+              <p class="sub-kicker is-lime">Récords y niveles</p>
               <h3 id="celebrate-title">Cada récord y cada nivel nuevo, celebrados en el momento.</h3>
               <p>
                 Cuando bates tu 1RM estimado o subes de nivel en un ejercicio, TrueLift te lo dice en plena sesión,
@@ -507,10 +542,12 @@
               <p class="plan-tagline">Entrena con tu rutina y entiende tu progreso con métricas avanzadas.</p>
               <ul class="check-list">
                 <li>Rutina prefijada, en el gimnasio o en casa</li>
-                <li>Registro de sesiones y cardio</li>
+                <li>Registro de sesiones, cardio y deporte</li>
                 <li>Métricas avanzadas: rendimiento, nivel por ejercicio y por grupo muscular, 1RM estimado y marcas personales</li>
                 <li>Volumen y frecuencia semanal por grupo muscular</li>
+                <li>Informe semanal y, en Android, el widget «Tu semana»</li>
                 <li>Calculadora de discos, calentamiento y cronómetro</li>
+                <li>Importar tu rutina desde Excel y tu historial de Hevy o Strong</li>
                 <li>Copias de seguridad</li>
               </ul>
               <a class="button secondary" href="https://play.google.com/store/apps/details?id=es.rubensoro.truelift&amp;pcampaignid=web_share" target="_blank" rel="noopener">Descargar en Google Play</a>
@@ -531,8 +568,10 @@
                 <li>Reloj conectado: Health Connect y Apple Salud</li>
                 <li>Descarga guiada y descarga automática por fatiga</li>
                 <li>Nutrición y planificador de temporada: ajuste semanal, calorías, macros y menú con IA</li>
+                <li>Registro de comidas, con el informe de cómo va tu dieta</li>
+                <li>Entreno corto, series alternas y vuelta suave tras una enfermedad</li>
                 <li>Fotos de progreso con la luz igualada y vídeo de tu evolución</li>
-                <li>Crear ejercicios e importar tu rutina desde Excel</li>
+                <li>Crear tus propios ejercicios y tu rutina desde cero</li>
                 <li>Informe mensual de tu progreso para compartir</li>
               </ul>
             </article>
@@ -561,7 +600,7 @@
                     <td class="yes"><span class="sr-only">Incluido</span></td>
                   </tr>
                   <tr>
-                    <th scope="row">Registrar sesiones y cardio</th>
+                    <th scope="row">Registrar sesiones, cardio y deporte</th>
                     <td class="yes"><span class="sr-only">Incluido</span></td>
                     <td class="yes"><span class="sr-only">Incluido</span></td>
                   </tr>
@@ -596,12 +635,32 @@
                     <td class="yes"><span class="sr-only">Incluido</span></td>
                   </tr>
                   <tr>
+                    <th scope="row">Publicar tus sesiones en Strava</th>
+                    <td class="yes"><span class="sr-only">Incluido</span></td>
+                    <td class="yes"><span class="sr-only">Incluido</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Informe semanal de lo que has entrenado</th>
+                    <td class="yes"><span class="sr-only">Incluido</span></td>
+                    <td class="yes"><span class="sr-only">Incluido</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Widget «Tu semana» (Android)</th>
+                    <td class="yes"><span class="sr-only">Incluido</span></td>
+                    <td class="yes"><span class="sr-only">Incluido</span></td>
+                  </tr>
+                  <tr>
                     <th scope="row">Informe mensual</th>
                     <td class="no"><span class="sr-only">No incluido</span></td>
                     <td class="yes"><span class="sr-only">Incluido</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Copias de seguridad</th>
+                    <td class="yes"><span class="sr-only">Incluido</span></td>
+                    <td class="yes"><span class="sr-only">Incluido</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Importar tu rutina desde Excel y tu historial de Hevy o Strong</th>
                     <td class="yes"><span class="sr-only">Incluido</span></td>
                     <td class="yes"><span class="sr-only">Incluido</span></td>
                   </tr>
@@ -626,7 +685,12 @@
                     <td class="yes"><span class="sr-only">Incluido</span></td>
                   </tr>
                   <tr>
-                    <th scope="row">Crear ejercicios e importar rutina desde Excel</th>
+                    <th scope="row">Crear ejercicios propios y rutinas desde cero</th>
+                    <td class="no"><span class="sr-only">No incluido</span></td>
+                    <td class="yes"><span class="sr-only">Incluido</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Entreno corto y series alternas</th>
                     <td class="no"><span class="sr-only">No incluido</span></td>
                     <td class="yes"><span class="sr-only">Incluido</span></td>
                   </tr>
@@ -671,6 +735,21 @@
                     <td class="yes"><span class="sr-only">Incluido</span></td>
                   </tr>
                   <tr>
+                    <th scope="row">Registro de comidas e informe de tu dieta</th>
+                    <td class="no"><span class="sr-only">No incluido</span></td>
+                    <td class="yes"><span class="sr-only">Incluido</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Hidratos según el entreno</th>
+                    <td class="no"><span class="sr-only">No incluido</span></td>
+                    <td class="yes"><span class="sr-only">Incluido</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Widget «Comidas de hoy» (Android)</th>
+                    <td class="no"><span class="sr-only">No incluido</span></td>
+                    <td class="yes"><span class="sr-only">Incluido</span></td>
+                  </tr>
+                  <tr>
                     <th scope="row">Comparador de fotos con la luz igualada y vídeo de tu evolución</th>
                     <td class="no"><span class="sr-only">No incluido</span></td>
                     <td class="yes"><span class="sr-only">Incluido</span></td>
@@ -697,7 +776,7 @@
               </div>
             </div>
             <div class="split-copy">
-              <h2 id="nutrition-title">Planifica tu temporada. Pésate. Sin contar calorías.</h2>
+              <h2 id="nutrition-title">Planifica tu temporada. Pésate. Contar calorías es opcional.</h2>
               <p class="lede">
                 Defines tus bloques de volumen, mantenimiento y definición, y cada día anotas solo tu peso.
                 Una vez por semana, la app compara tu ritmo real con el previsto y, si hace falta,
@@ -708,7 +787,7 @@
                 <li>Trabaja con tu peso-tendencia, no con el número de un día suelto.</li>
                 <li>Un semáforo te avisa si el ritmo elegido es sensato para tu punto de partida.</li>
                 <li>La fase de dieta gobierna la progresión: entrenamiento y nutrición van de la mano.</li>
-                <li>Seguir un objetivo de calorías, si tu alimentación varía de un día a otro o quieres más control: una cifra diaria repartida en macros y comidas, y un menú semanal con IA.</li>
+                <li>Seguir un objetivo de calorías, si tu alimentación varía de un día a otro o quieres más control: una cifra diaria repartida en macros y comidas, un menú semanal con IA y, si te ayuda, un registro de comidas.</li>
               </ul>
               <!-- La guía solo está en español: script.js oculta este enlace en los demás idiomas. -->
               <p class="guide-link" data-only-langs="es">
@@ -786,11 +865,114 @@
         </div>
       </section>
 
-      <section class="section season-section" id="temporada" aria-labelledby="season-title">
+      <section class="section" id="registro-comidas" aria-labelledby="food-title">
         <div class="section-inner" data-reveal>
           <div class="section-head is-pro">
             <span class="num">07</span>
-            <span class="label">Planificador de temporada · novedad</span>
+            <span class="label">Registro de comidas · novedad</span>
+            <span class="tag-pro">PRO</span>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <div class="heading-split">
+            <h2 id="food-title">Apunta lo que comes en segundos.</h2>
+            <p>
+              Si sigues un objetivo de calorías, ahora puedes apuntar tus comidas sin salir de TrueLift: ves lo que llevas,
+              lo que te queda y si tu plan está funcionando. Es opcional y funciona también sin conexión.
+            </p>
+          </div>
+
+          <div class="steps nutri-steps">
+            <article class="step">
+              <div class="device is-pro">
+                <img src="capturas/es/buscador.jpg" data-shot="buscador" alt="Buscador del registro de comidas con los resultados y las calorías de cada alimento" width="800" height="1610" loading="lazy" decoding="async">
+              </div>
+              <div class="step-mark">
+                <span class="num">1</span>
+                <span class="rule" aria-hidden="true"></span>
+              </div>
+              <h4>Busca lo que has comido</h4>
+              <p>Más de 2.000 alimentos y platos de siempre, sin marcas entre las que rebuscar. Y lo último que apuntaste te espera arriba.</p>
+            </article>
+            <article class="step">
+              <div class="device is-pro">
+                <img src="capturas/es/cantidad.jpg" data-shot="cantidad" alt="Cantidad de un alimento en gramos, con sus calorías y sus macros antes de añadirlo" width="800" height="1610" loading="lazy" decoding="async">
+              </div>
+              <div class="step-mark">
+                <span class="num">2</span>
+                <span class="rule" aria-hidden="true"></span>
+              </div>
+              <h4>Di cuánto</h4>
+              <p>En gramos o en unidades, con sus calorías y sus macros a la vista antes de guardar. ¿No está? Créalo con los datos de la etiqueta o guarda tu propia receta.</p>
+            </article>
+            <article class="step">
+              <div class="device is-pro">
+                <img src="capturas/es/registro-comidas.jpg" data-shot="registro-comidas" alt="Registro de comidas de hoy: calorías que llevas frente a tu objetivo, macros del día y alimentos del desayuno" width="800" height="1610" loading="lazy" decoding="async">
+              </div>
+              <div class="step-mark">
+                <span class="num">3</span>
+                <span class="rule" aria-hidden="true"></span>
+              </div>
+              <h4>Mira cómo vas</h4>
+              <p>Lo que llevas, lo que te queda y los macros de cada comida. ¿Comes parecido? Copia lo de ayer o lo de otro día, o repítelo en los próximos.</p>
+            </article>
+            <article class="step">
+              <div class="device is-pro">
+                <img src="capturas/es/informe-dieta.jpg" data-shot="informe-dieta" alt="Informe Cómo va tu dieta: las calorías de cada día de la semana, repartidas en macros, frente a tu objetivo" width="800" height="1610" loading="lazy" decoding="async">
+              </div>
+              <div class="step-mark">
+                <span class="num">4</span>
+                <span class="rule" aria-hidden="true"></span>
+              </div>
+              <h4>Entiende tu dieta</h4>
+              <p>Un informe con tus calorías y tus macros frente al objetivo, comida a comida, y de dónde sale tu energía. Sin notas, sin rachas y sin números en rojo.</p>
+            </article>
+          </div>
+
+          <div class="celebrate" aria-labelledby="carbs-title">
+            <div class="celebrate-copy">
+              <p class="sub-kicker">Hidratos según el entreno <span class="tag-pro">PRO</span></p>
+              <h3 id="carbs-title">Más hidratos cuando entrenas. Algo menos cuando descansas.</h3>
+              <p>
+                Llega al entreno con más energía sin cambiar tu ritmo: lo que comes de más un día lo compensas otro,
+                y la semana suma lo mismo.
+              </p>
+              <ul class="check-list gold">
+                <li>Tú eliges cuánta diferencia hay entre los días de entreno y los de descanso.</li>
+                <li>TrueLift te propone tus días de entreno, y se corrigen solos cuando guardas una sesión de fuerza.</li>
+                <li>Y si apuntas lo que comes, la app conoce mejor tu gasto: compara lo que esperaba con lo que ha pasado y, si hace falta, te propone corregir tu objetivo. Nunca lo cambia por su cuenta.</li>
+              </ul>
+            </div>
+            <div class="phone-duo">
+              <div class="device is-pro">
+                <img src="capturas/es/hidratos.jpg" data-shot="hidratos" alt="Hidratos según el entreno: calorías e hidratos del día de entreno y del día de descanso, con el deslizador de la diferencia y los días de la semana" width="800" height="1610" loading="lazy" decoding="async">
+              </div>
+              <div class="device is-pro">
+                <img src="capturas/es/informe-dieta-2.jpg" data-shot="informe-dieta-2" alt="Lo que esperaba la app frente a lo que ha pasado: calorías al día, cambio de peso y gasto" width="800" height="1610" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+
+          <aside class="note-gold" aria-labelledby="food-note-title">
+            <h4 id="food-note-title">Para orientarte, no para obsesionarte</h4>
+            <p>
+              Los valores de los alimentos son orientativos y apuntar es opcional: si prefieres solo pesarte, tu plan funciona igual.
+              Lo que comes se queda en tu móvil y viaja contigo en tu copia de seguridad. Está pensado para adultos sanos
+              y no sustituye el consejo de un profesional.
+            </p>
+          </aside>
+
+          <!-- La guía solo está en español: script.js oculta este enlace en los demás idiomas. -->
+          <p class="guide-link" data-only-langs="es">
+            <a class="button secondary" href="nutricion/#registro">Cómo funciona el registro de comidas</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="section is-band season-section" id="temporada" aria-labelledby="season-title">
+        <div class="section-inner" data-reveal>
+          <div class="section-head is-pro">
+            <span class="num">08</span>
+            <span class="label">Planificador de temporada</span>
             <span class="tag-pro">PRO</span>
             <span class="rule" aria-hidden="true"></span>
           </div>
@@ -922,6 +1104,147 @@
         </div>
       </section>
 
+      <section class="section" id="widgets" aria-labelledby="widgets-title">
+        <div class="section-inner" data-reveal>
+          <div class="section-head">
+            <span class="num">09</span>
+            <span class="label">Widgets · novedad</span>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <div class="heading-split">
+            <h2 id="widgets-title">TrueLift, también en tu pantalla de inicio.</h2>
+            <p>
+              Dos widgets para saber cómo vas y apuntar lo que comes sin abrir la app.
+              Ponlos juntos o quédate con el que más te sirva.
+            </p>
+          </div>
+
+          <!-- Los dos widgets se anuncian solo para Android. «Comidas de hoy» para iPhone está escrito, pero
+               pendiente de probar: cuando se confirme, añadir <span class="platform-chip">iPhone</span> a su ficha y
+               revisar la franja de la portada, la tabla de planes y la pregunta frecuente. -->
+          <div class="widget-pair">
+            <article class="widget-panel is-pro" aria-labelledby="widget-meals-title">
+              <div class="widget-stage">
+                <img src="capturas/es/widget-comidas.webp" data-shot="widget-comidas" data-shot-ext="webp" alt="Widget Comidas de hoy: calorías y macros del día, buscador, la comida que toca y botones para añadir alimentos" width="524" height="713" loading="lazy" decoding="async">
+              </div>
+              <div class="widget-copy">
+                <p class="widget-tags"><span class="tag-pro">PRO</span> <span class="platform-chip">Android</span></p>
+                <h3 id="widget-meals-title">Comidas de hoy</h3>
+                <ul class="check-list gold">
+                  <li>Lo que llevas, lo que te queda y tus macros, siempre a la vista.</li>
+                  <li>Lo que sueles comer, a un toque, con − y + para ajustar la cantidad.</li>
+                  <li>Busca cualquier alimento o copia lo de ayer sin entrar en la app.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="widget-panel" aria-labelledby="widget-week-title">
+              <div class="widget-stage">
+                <img src="capturas/es/widget-semana.webp" data-shot="widget-semana" data-shot-ext="webp" alt="Widget Tu semana: anillos de fuerza, pasos y cardio de la semana y las calorías de hoy" width="632" height="410" loading="lazy" decoding="async">
+                <ul class="widget-designs" aria-label="Diseños del widget Tu semana">
+                <li><img src="capturas/widgets/semana-anillos.webp" alt="" width="247" height="247" loading="lazy" decoding="async"><span>Anillos</span></li>
+                <li><img src="capturas/widgets/semana-barras.webp" alt="" width="247" height="247" loading="lazy" decoding="async"><span>Barras</span></li>
+                <li><img src="capturas/widgets/semana-columnas.webp" alt="" width="247" height="247" loading="lazy" decoding="async"><span>Columnas</span></li>
+                <li><img src="capturas/widgets/semana-tarjetas.webp" alt="" width="247" height="247" loading="lazy" decoding="async"><span>Tarjetas</span></li>
+                <li><img src="capturas/widgets/semana-bloques.webp" alt="" width="247" height="247" loading="lazy" decoding="async"><span>Bloques</span></li>
+                </ul>
+              </div>
+              <div class="widget-copy">
+                <p class="widget-tags"><span class="tag-free">Gratis</span> <span class="platform-chip">Android</span></p>
+                <h3 id="widget-week-title">Tu semana</h3>
+                <ul class="check-list">
+                  <li>Tus días de fuerza y tus minutos de cardio frente a tu objetivo.</li>
+                  <li>Con PRO, también tus pasos y las calorías de hoy.</li>
+                  <li>Cinco diseños para elegir el que mejor quede en tu pantalla.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section is-band" id="novedades" aria-labelledby="news-title">
+        <div class="section-inner" data-reveal>
+          <div class="section-head">
+            <span class="num">10</span>
+            <span class="label">Más novedades</span>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <div class="heading-split">
+            <h2 id="news-title">Y todo esto también es nuevo.</h2>
+            <p>
+              Mejoras para que entrenar sea más fácil, también los días que no salen como esperabas.
+            </p>
+          </div>
+          <div class="cards news-cards">
+            <article class="card is-pro">
+              <div class="card-head">
+                <span class="tag-pro">PRO</span>
+                <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/></svg></span>
+              </div>
+              <h3>¿Hoy vas justo de tiempo?</h3>
+              <p>Elige la versión corta o la exprés de tu sesión y mira cuánto dura cada una. TrueLift aprovecha el tiempo que tienes, y ni tu rutina ni tu progresión se tocan.</p>
+            </article>
+            <article class="card is-pro">
+              <div class="card-head">
+                <span class="tag-pro">PRO</span>
+                <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span>
+              </div>
+              <h3>Series alternas</h3>
+              <p>Alterna ejercicios y acaba antes: mientras haces uno, el otro se recupera. Cada uno mantiene su carga, su objetivo y su progresión.</p>
+            </article>
+            <article class="card is-pro">
+              <div class="card-head">
+                <span class="tag-pro">PRO</span>
+                <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4.5h4.5"/><path d="M12 9v6M9 12h6"/></svg></span>
+              </div>
+              <h3>Vuelta suave tras una enfermedad</h3>
+              <p>Después de unos días sin poder entrenar, la app te prepara unas sesiones más ligeras. No cuentan para tu progresión, y luego sigues donde lo dejaste.</p>
+            </article>
+            <article class="card is-pro">
+              <div class="card-head">
+                <span class="tag-pro">PRO</span>
+                <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span>
+              </div>
+              <h3>Tu rutina, desde cero</h3>
+              <p>Empieza con una hoja en blanco, añade o quita sesiones y crea tus propios ejercicios, con tu foto y su técnica.</p>
+            </article>
+            <article class="card">
+              <div class="card-head">
+                <span class="tag-free">Gratis</span>
+                <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l4 3-1.5 4.7h-5L8 10.5z"/></svg></span>
+              </div>
+              <h3>Cardio y deporte</h3>
+              <p>Fútbol, pádel, tenis, natación… Apunta el que hagas con su distancia, su ritmo y tus notas, y mira tu actividad por semana, mes o año.</p>
+            </article>
+            <article class="card">
+              <div class="card-head">
+                <span class="tag-free">Gratis</span>
+                <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8.5 9h7M8.5 12h4"/></svg></span>
+              </div>
+              <h3>Consejos de TrueLift</h3>
+              <p>Comentarios breves al empezar, mientras entrenas y al guardar, como los de un entrenador. Si no los quieres, se apagan.</p>
+            </article>
+            <article class="card">
+              <div class="card-head">
+                <span class="tag-free">Gratis</span>
+                <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 15V4M8 7.5L12 3.5l4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg></span>
+              </div>
+              <h3>Tus sesiones, en Strava</h3>
+              <p>Publica tus entrenos de fuerza con sus ejercicios, sus series y tus récords, a mano o automáticamente. Tú decides qué se incluye.</p>
+            </article>
+            <article class="card">
+              <div class="card-head">
+                <span class="tag-free">Gratis</span>
+                <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M12 12.5l.9 1.7 1.9.3-1.400 1.3.3 1.9-1.7-.9-1.7.9.3-1.9-1.400-1.3 1.9-.3z"/></svg></span>
+              </div>
+              <h3>Tu año en TrueLift</h3>
+              <p>Cuando termina el año, un resumen de todo lo que has conseguido: tus sesiones, tus récords y los kilos que has movido. Listo para compartir.</p>
+            </article>
+          </div>
+          <p class="news-legal">Strava es una marca de Strava, Inc. TrueLift no está afiliada ni asociada a ella.</p>
+        </div>
+      </section>
+
       <section class="section privacy-band" id="privacidad" aria-label="Privacidad y sin publicidad">
         <div class="section-inner" data-reveal>
           <div class="privacy-strip">
@@ -944,7 +1267,7 @@
       <section class="section is-band" id="capturas" aria-labelledby="screens-title">
         <div class="section-inner" data-reveal>
           <div class="section-head">
-            <span class="num">09</span>
+            <span class="num">11</span>
             <span class="label">Capturas</span>
             <span class="rule" aria-hidden="true"></span>
             <span class="hint" aria-hidden="true">Desliza para ver más →</span>
@@ -974,6 +1297,10 @@
             <figure>
               <div class="device"><img src="capturas/es/informe.jpg" data-shot="informe" alt="Sesión guardada con el rendimiento frente a tu base, tonelaje, series, RPE y duración" width="800" height="1610" loading="lazy" decoding="async"></div>
               <figcaption>Sesión guardada</figcaption>
+            </figure>
+            <figure>
+              <div class="device"><img src="capturas/es/informe-semanal.jpg" data-shot="informe-semanal" alt="Informe semanal con dos figuras del cuerpo: los músculos que pedía tu rutina y los que has entrenado, con las series de cada grupo" width="800" height="1610" loading="lazy" decoding="async"></div>
+              <figcaption>Informe semanal</figcaption>
             </figure>
             <figure>
               <div class="device"><img src="capturas/es/valoracion.jpg" data-shot="valoracion" alt="Pestaña Progreso con el rendimiento de cada sesión frente a tu histórico" width="800" height="1610" loading="lazy" decoding="async"></div>
@@ -1048,6 +1375,14 @@
               <figcaption>Reparto en comidas · PRO</figcaption>
             </figure>
             <figure>
+              <div class="device"><img src="capturas/es/registro-comidas.jpg" data-shot="registro-comidas" alt="Registro de comidas de hoy: calorías que llevas frente a tu objetivo, macros del día y alimentos del desayuno" width="800" height="1610" loading="lazy" decoding="async"></div>
+              <figcaption>Registro de comidas · PRO</figcaption>
+            </figure>
+            <figure>
+              <div class="device"><img src="capturas/es/informe-dieta.jpg" data-shot="informe-dieta" alt="Informe Cómo va tu dieta: las calorías de cada día de la semana, repartidas en macros, frente a tu objetivo" width="800" height="1610" loading="lazy" decoding="async"></div>
+              <figcaption>Cómo va tu dieta · PRO</figcaption>
+            </figure>
+            <figure>
               <div class="device"><img src="capturas/es/menu-ia.jpg" data-shot="menu-ia" alt="Asistente Crea tu menú semanal con IA: país, presupuesto, supermercado y tiempo para cocinar" width="800" height="1715" loading="lazy" decoding="async"></div>
               <figcaption>Menú con IA · PRO</figcaption>
             </figure>
@@ -1062,7 +1397,7 @@
       <section class="section" id="faq" aria-labelledby="faq-title">
         <div class="section-inner" data-reveal>
           <div class="section-head">
-            <span class="num">10</span>
+            <span class="num">12</span>
             <span class="label">Preguntas frecuentes</span>
             <span class="rule" aria-hidden="true"></span>
           </div>
@@ -1072,9 +1407,9 @@
               <details>
                 <summary>¿Qué incluye la versión gratuita?</summary>
                 <p>
-                  Rutina prefijada según tus días de entreno, cambio de ejercicios, registro de sesiones y cardio,
+                  Rutina prefijada según tus días de entreno, cambio de ejercicios, registro de sesiones, cardio y deporte,
                   métricas avanzadas (rendimiento, nivel de fuerza por ejercicio y por grupo muscular, 1RM estimado y
-                  marcas personales), volumen semanal y copias de seguridad. No es una demo: puedes entrenar con ella
+                  marcas personales), volumen semanal, informe semanal y copias de seguridad. No es una demo: puedes entrenar con ella
                   para siempre. La progresión automática, que te propone la carga de cada serie, es parte de PRO.
                 </p>
               </details>
@@ -1153,6 +1488,30 @@
                 </p>
               </details>
               <details>
+                <summary>¿Tengo que apuntar todo lo que como?</summary>
+                <p>
+                  No. Puedes llevar tu plan solo con tu peso, seguir un objetivo de calorías sin apuntar nada o, si te ayuda,
+                  registrar tus comidas. Puedes cambiar de forma cuando quieras.
+                </p>
+                <p>
+                  El registro de comidas es una función PRO y va unido a un objetivo de calorías. Trae alimentos y platos habituales,
+                  sin marcas ni lector de códigos de barras, y te deja crear los tuyos y guardar recetas. Funciona sin conexión
+                  y lo que apuntas se queda en tu móvil.
+                </p>
+              </details>
+              <details>
+                <summary>¿Cómo pongo los widgets en la pantalla de inicio?</summary>
+                <p>
+                  En Android, mantén pulsado un hueco libre de la pantalla de inicio, toca «Widgets», busca TrueLift y arrastra el
+                  que quieras a su sitio. También puedes añadirlos desde la app: «Comidas de hoy», en el menú del registro de comidas,
+                  y «Tu semana», en Ajustes, donde además eliges su diseño.
+                </p>
+                <p>
+                  «Tu semana» es gratis. «Comidas de hoy» es parte de PRO y necesita un objetivo de calorías. Ten en cuenta que lo que
+                  enseñan queda a la vista de quien mire tu teléfono.
+                </p>
+              </details>
+              <details>
                 <summary>¿Sirve para hipertrofia o solo para fuerza?</summary>
                 <p>
                   Las rutinas de la versión gratuita están orientadas a hipertrofia. En PRO puedes configurar
@@ -1209,8 +1568,8 @@
       </div>
     </footer>
 
-    <script src="translations-pt-br.js?v=20261227-1"></script>
-    <script src="script.js?v=20261227-3"></script>
+    <script src="translations-pt-br.js?v=20261227-2"></script>
+    <script src="script.js?v=20261227-4"></script>
     <script src="valoraciones.js?v=20261227-1" defer></script>
     <script src="atribucion-tiendas.js?v=20260925-2" defer></script>
   </body>

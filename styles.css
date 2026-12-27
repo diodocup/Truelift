@@ -194,6 +194,18 @@ section[id] {
   white-space: nowrap;
 }
 
+/* La pareja de .tag-pro: marca lo que entra en la versión gratuita. */
+.tag-free {
+  padding: 2px 9px;
+  border: 1px solid rgba(168, 238, 25, 0.45);
+  border-radius: 999px;
+  color: var(--lime);
+  font: 800 9px var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 h1,
 h2,
 h3 {
@@ -211,7 +223,7 @@ h3 {
 /* Titular y entradilla en dos columnas que se apilan solas. */
 .heading-split {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 40px 56px;
   align-items: end;
   margin-bottom: 44px;
@@ -374,6 +386,18 @@ h3 {
 
 .site-nav a:hover {
   color: var(--lime);
+}
+
+/* Entre el portátil y la tableta el menú se aprieta para que la cabecera siga en
+   una sola línea. */
+@media (min-width: 901px) and (max-width: 1340px) {
+  .site-nav {
+    gap: 6px 15px;
+  }
+
+  .site-nav a {
+    letter-spacing: 0.06em;
+  }
 }
 
 .header-tools {
@@ -1176,7 +1200,7 @@ h3 {
 
 .plans {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 22px;
   max-width: 960px;
 }
@@ -1436,7 +1460,7 @@ h3 {
 
 .faq-layout {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
   gap: 40px 68px;
 }
 
@@ -1896,7 +1920,7 @@ h3 {
 
 .sub-head {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 18px 56px;
   align-items: end;
   margin-bottom: 46px;
@@ -2335,6 +2359,147 @@ h3 {
   line-height: 1.15;
 }
 
+/* ---------- Franja del registro de comidas en el hero ----------
+   La novedad del momento: va la primera y con los dos widgets en miniatura. */
+
+.food-strip {
+  border-color: rgba(226, 186, 74, 0.45);
+  background: linear-gradient(100deg, rgba(226, 186, 74, 0.12), rgba(226, 186, 74, 0.03) 70%);
+}
+
+.food-strip-widgets {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.food-strip-widgets img {
+  height: auto;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px var(--edge), 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.food-strip-widgets img:first-child {
+  width: 58px;
+}
+
+.food-strip-widgets img:last-child {
+  width: 80px;
+  margin: 26px 0 0 -26px;
+}
+
+.food-strip-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* ---------- Widgets ----------
+   Cada widget flota sobre un fondo de pantalla neutro, sin iconos de otras apps.
+   Los webp ya traen las esquinas redondeadas y transparentes. */
+
+.widget-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.widget-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(168, 238, 25, 0.22);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.widget-panel.is-pro {
+  border-color: rgba(226, 186, 74, 0.32);
+}
+
+.widget-stage {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding: 40px 28px;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%, rgba(168, 238, 25, 0.13), transparent 72%),
+    linear-gradient(160deg, #1a2214, #0b0f09);
+}
+
+.widget-panel.is-pro .widget-stage {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%, rgba(226, 186, 74, 0.14), transparent 72%),
+    linear-gradient(160deg, #231f12, #0c0c08);
+}
+
+.widget-stage > img {
+  width: min(100%, 300px);
+  height: auto;
+  filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.55));
+}
+
+.widget-panel:not(.is-pro) .widget-stage > img {
+  width: min(100%, 400px);
+}
+
+.widget-designs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  width: min(100%, 400px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.widget-designs li {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.widget-designs img {
+  width: 100%;
+  height: auto;
+}
+
+.widget-designs span {
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.widget-copy {
+  padding: 28px;
+}
+
+.widget-tags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.widget-copy h3 {
+  margin: 0 0 18px;
+  font: 900 26px var(--sans);
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Más novedades ---------- */
+
+.news-legal {
+  margin: 22px 0 0;
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 /* ---------- Vídeo de la temporada (dentro de Planificador) ---------- */
 
 .celebrate.season-reel {
@@ -2397,6 +2562,11 @@ h3 {
   font-size: 17px;
   line-height: 1.55;
   text-wrap: pretty;
+}
+
+/* Una sola captura junto al texto (informe semanal). */
+.celebrate .phone-single {
+  width: min(100%, 320px);
 }
 
 .celebrate-videos {
@@ -2835,6 +3005,32 @@ h3 {
 
   .season-strip .watch-strip-arrow {
     display: none;
+  }
+
+  /* En el móvil el hero se queda con la novedad y el reloj: el planificador
+     tiene su sección y su entrada en el menú, y así la descarga no se aleja. */
+  .season-strip.is-secondary {
+    display: none;
+  }
+
+  .widget-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .widget-stage {
+    padding: 30px 18px;
+  }
+
+  .widget-copy {
+    padding: 24px 20px;
+  }
+
+  .widget-designs {
+    gap: 8px;
+  }
+
+  .widget-designs span {
+    font-size: 11px;
   }
 }
 
