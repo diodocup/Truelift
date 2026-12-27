@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Guía de nutrición de TrueLift: con o sin contar calorías</title>
-    <meta name="description" content="Elige cómo llevar tu nutrición con TrueLift: sin contar calorías, con un objetivo, apuntando lo que comes o con más hidratos los días de entreno. Ventajas, inconvenientes y cómo se ajusta con tu báscula.">
+    <title>Guía de nutrición de TrueLift: planificador, calorías y báscula</title>
+    <meta name="description" content="Cómo funciona la nutrición en TrueLift: el planificador marca tu etapa de definición, normocalórica o volumen, tú eliges cómo llevarla, con o sin contar calorías, y tu báscula ajusta el plan.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="theme-color" content="#050705">
     <link rel="canonical" href="https://truelift.es/nutricion/">
     <link rel="icon" type="image/png" href="../Icono%20PRO.png">
-    <meta property="og:title" content="Guía de nutrición de TrueLift: con o sin contar calorías">
-    <meta property="og:description" content="Cuatro formas de llevar tu nutrición, de menos a más, y cómo se ajusta el plan con tu báscula.">
+    <meta property="og:title" content="Guía de nutrición de TrueLift: planificador, calorías y báscula">
+    <meta property="og:description" content="El planificador marca tu etapa, tú eliges cómo llevarla y tu báscula ajusta el plan.">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="TrueLift">
     <meta property="og:locale" content="es_ES">
@@ -18,8 +18,8 @@
     <meta property="og:image" content="https://truelift.es/Banner.png">
     <meta property="og:image:alt" content="TrueLift, aplicación de entrenamiento de fuerza con progresión automática">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="../styles.css?v=20261227-1">
-    <link rel="stylesheet" href="../guias.css?v=20261227-1">
+    <link rel="stylesheet" href="../styles.css?v=20261227-2">
+    <link rel="stylesheet" href="../guias.css?v=20261227-2">
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body>
@@ -29,7 +29,8 @@
         <span class="wordmark"><svg class="wordmark-t" viewBox="26.2 32 55.6 44" aria-hidden="true" focusable="false"><path class="wm-brazo" d="M28 32H44A2 2 0 0 1 46 34V42A2 2 0 0 1 44 44H32.2A2.8 2.8 0 0 1 29.7 42.5L26.2 35.5A2.4 2.4 0 0 1 28 32Z"/><path class="wm-brazo" d="M80 32H64A2 2 0 0 0 62 34V42A2 2 0 0 0 64 44H75.8A2.8 2.8 0 0 0 78.3 42.5L81.8 35.5A2.4 2.4 0 0 0 80 32Z"/><path class="wm-pie" d="M50 32H58A2 2 0 0 1 60 34V71.2A3 3 0 0 1 59.1 73.3L56.4 75.6A2 2 0 0 1 55.1 76H50A2 2 0 0 1 48 74V34A2 2 0 0 1 50 32Z"/></svg>RUE<span>LIFT</span></span>
       </a>
       <nav class="site-nav" aria-label="Secciones de la guía">
-        <a href="#opciones">Opciones</a>
+        <a href="#planificador">Planificador</a>
+        <a href="#opciones">Cómo llevarla</a>
         <a href="#bascula">La báscula</a>
         <a href="#test">¿Cuál va conmigo?</a>
         <a href="#dudas">Dudas</a>
@@ -40,14 +41,164 @@
     </header>
 
     <main>
-      <section class="section guia-inicio" id="opciones" aria-labelledby="guia-titulo">
+      <section class="section guia-inicio" id="inicio" aria-labelledby="guia-titulo">
         <div class="section-inner">
-          <h1 id="guia-titulo">¿Cómo quieres llevar tu nutrición?</h1>
+          <h1 id="guia-titulo">Así funciona la nutrición en TrueLift</h1>
           <p class="guia-lede">
-            Tú te pesas cada mañana y la app ajusta el plan según tu báscula.
-            Lo demás depende de cuánto quieras implicarte, de menos a más. La nutrición es parte de PRO.
+            Son tres piezas que trabajan juntas. Las dos primeras las decides tú una vez y las cambias cuando quieras.
+            La tercera te pide un gesto al día: pesarte.
           </p>
-          <p class="guia-ayuda solo-js">¿No lo tienes claro? <a href="#test">Responde tres preguntas</a>.</p>
+
+          <ol class="piezas">
+            <li>
+              <a href="#planificador">El planificador</a>
+              <p>Marca tu etapa: definición, normocalórica o volumen, hasta cuándo y a qué ritmo.</p>
+            </li>
+            <li>
+              <a href="#opciones">Tu forma de llevarla</a>
+              <p>Sin contar calorías, con un objetivo o apuntando lo que comes.</p>
+            </li>
+            <li>
+              <a href="#bascula">Tu báscula</a>
+              <p>Compara cómo vas con el plan y, una vez por semana, te dice si conviene ajustar.</p>
+            </li>
+          </ol>
+          <p class="guia-ayuda">La nutrición es parte de PRO.<span class="solo-js"> ¿No sabes por dónde empezar? <a href="#test">Responde cuatro preguntas</a>.</span></p>
+        </div>
+      </section>
+
+      <section class="section is-band" id="planificador" aria-labelledby="plan-titulo">
+        <div class="section-inner">
+          <div class="heading-split">
+            <h2 id="plan-titulo">El planificador manda sobre tu etapa.</h2>
+            <p>
+              Tu plan es una fila de bloques, uno detrás de otro. El bloque de hoy decide si toca perder, mantener o ganar
+              peso, y de ahí sale lo demás: cuánto comes, qué ajustes te propone la app y hasta cómo progresas en el gimnasio.
+            </p>
+          </div>
+
+          <figure class="plan-dibujo">
+            <div class="plan-curva">
+              <svg viewBox="0 0 1200 170" preserveAspectRatio="none" role="img" aria-labelledby="plan-t"><title id="plan-t">Ejemplo de plan: el peso baja durante la definición, se mantiene en normocalórica y sube despacio en volumen</title>
+                <path class="p-corte" d="M400 0V170M700 0V170"/>
+                <path class="p-peso" d="M0 24C120 60 260 128 400 142H700C860 134 1040 100 1200 74"/>
+              </svg>
+              <span class="plan-hoy" aria-hidden="true">Hoy</span>
+              <span class="plan-eje" aria-hidden="true">Tu peso</span>
+            </div>
+            <ol class="plan-barra" aria-label="Bloques de un plan de ejemplo">
+              <li class="is-cut">Definición</li>
+              <li class="is-maintain">Normo<span>calórica</span></li>
+              <li class="is-bulk">Volumen</li>
+            </ol>
+            <figcaption>Un plan de ejemplo. Cuando un bloque termina, la app pasa sola al siguiente y te avisa.</figcaption>
+          </figure>
+
+          <ul class="etapas" aria-label="Las tres etapas que puedes elegir">
+            <li class="etapa is-cut">
+              <h3>Definición</h3>
+              <p>Perder grasa conservando todo el músculo posible.</p>
+              <dl>
+                <div><dt>Tu peso</dt><dd>Baja</dd></div>
+                <div><dt>Comes</dt><dd>Algo menos de lo que gastas</dd></div>
+                <div><dt>En el gimnasio</dt><dd>Con más prudencia al subir peso</dd></div>
+              </dl>
+              <p class="etapa-para"><strong>Elígela si</strong> quieres bajar grasa.</p>
+            </li>
+            <li class="etapa is-maintain">
+              <h3>Normocalórica</h3>
+              <p>Ganar fuerza sin que tu peso cambie apenas.</p>
+              <dl>
+                <div><dt>Tu peso</dt><dd>Se mantiene</dd></div>
+                <div><dt>Comes</dt><dd>Lo que gastas</dd></div>
+                <div><dt>En el gimnasio</dt><dd>Ritmo normal</dd></div>
+              </dl>
+              <p class="etapa-para"><strong>Elígela si</strong> sales de una definición o de un volumen, estás bien como estás o no sabes por cuál empezar.</p>
+            </li>
+            <li class="etapa is-bulk">
+              <h3>Volumen</h3>
+              <p>Ganar músculo y fuerza. Algo de grasa por el camino es inevitable.</p>
+              <dl>
+                <div><dt>Tu peso</dt><dd>Sube</dd></div>
+                <div><dt>Comes</dt><dd>Algo más de lo que gastas</dd></div>
+                <div><dt>En el gimnasio</dt><dd>Con algo más de margen para subir</dd></div>
+              </dl>
+              <p class="etapa-para"><strong>Elígela si</strong> tienes poca grasa y quieres crecer.</p>
+            </li>
+          </ul>
+
+          <div class="split guia-revision plan-config">
+            <div class="op-capturas is-duo">
+              <figure>
+                <div class="device is-pro"><img src="../capturas/es/guia-bloque.jpg" alt="Un bloque de definición con su etapa, la fecha de inicio y de fin, la duración en semanas y el ritmo" width="800" height="1610" loading="lazy" decoding="async"></div>
+                <figcaption>Un bloque y sus ajustes</figcaption>
+              </figure>
+              <figure>
+                <div class="device is-pro"><img src="../capturas/es/guia-temporada.jpg" alt="La temporada completa: los bloques en fila, la gráfica de peso, grasa y masa magra, y el resumen al inicio y al final" width="800" height="1610" loading="lazy" decoding="async"></div>
+                <figcaption>El plan entero y dónde acabas</figcaption>
+              </figure>
+            </div>
+            <div class="split-copy">
+              <h3>Cómo se configura</h3>
+              <ol class="op-dia">
+                <li><span><strong>Abre el planificador.</strong> Está en Nutrición › Plan › Temporada. Si es la primera vez, la app te guía al activar la nutrición y crea contigo el primer bloque.</span></li>
+                <li><span><strong>Elige la etapa</strong> del bloque: definición, normocalórica o volumen.</span></li>
+                <li><span><strong>Pon hasta cuándo dura.</strong> Elige la fecha de fin, o suma y quita semanas. Los bloques siguientes se mueven solos.</span></li>
+                <li><span><strong>Elige el ritmo:</strong> cuánto peso quieres perder o ganar cada semana. En normocalórica no hay que elegirlo.</span></li>
+                <li><span><strong>Añade otro bloque,</strong> si quieres mirar más lejos. Con tener la próxima etapa es suficiente.</span></li>
+                <li><span><strong>Mira dónde acabas y guarda.</strong> La gráfica te enseña el peso, la grasa y la masa magra que tendrías al final.</span></li>
+              </ol>
+              <h4>Fíjate en el color de cada bloque</h4>
+              <p>Resume tres cosas: cuánto dura, a qué ritmo vas y con cuánta grasa acabarías.</p>
+              <ul class="semaforo">
+                <li class="is-verde"><strong>Verde</strong><span>Es lo recomendado.</span></li>
+                <li class="is-ambar"><strong>Ámbar</strong><span>Es razonable, pero vas más justo.</span></li>
+                <li class="is-rojo"><strong>Rojo</strong><span>Algo se pasa: revísalo antes de seguir.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="plan-mas">
+            <h3>Más opciones del planificador</h3>
+            <div class="faq-list">
+              <details>
+                <summary>¿Ritmo fijo o que se suavice solo?</summary>
+                <p>En definición, la app empieza al ritmo que elijas y lo va suavizando a medida que pierdes grasa, para proteger tu músculo. Si prefieres el mismo ritmo de principio a fin, activa «Mantener un ritmo fijo» en ese bloque.</p>
+              </details>
+              <details>
+                <summary>Cambiar un plan que ya está en marcha</summary>
+                <p>Puedes alargar o acortar un bloque, cambiarle el ritmo o añadir otro al final, y guardar. Si llevas un objetivo de calorías y cambias su ritmo, antes de guardar ves cómo quedará tu cifra.</p>
+              </details>
+              <details>
+                <summary>Replanificar desde hoy</summary>
+                <p>Para cuando te has desviado y quieres ponerte al día. Los bloques que quedan duran lo mismo, pero sus fechas se rehacen desde hoy, con tu peso y tu grasa de ahora.</p>
+              </details>
+              <details>
+                <summary>Ver cómo cambiaría tu cuerpo</summary>
+                <p>Dos ilustraciones te enseñan el principio y el final del plan, y puedes moverlas a cualquier semana. Se ven lado a lado, con una cortina o superpuestas, y en superpuestas puedes reproducir el cambio entero. Son orientativas: cada cuerpo responde a su manera.</p>
+              </details>
+              <details>
+                <summary>Poner la etapa en pausa</summary>
+                <p>Para un viaje o unas semanas fuera de tu rutina. Esos días no cuentan y la app no te propone cambios hasta que la reanudas. Está en Nutrición › Plan › Ajustes de la fase.</p>
+              </details>
+              <details>
+                <summary>Eliminar el plan</summary>
+                <p>Borra los bloques, pero no te cambia de etapa: si estabas en definición, sigues en definición y con el mismo objetivo. Si lo que quieres es parar, no lo elimines: pon un bloque de normocalórica.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="opciones" aria-labelledby="opciones-titulo">
+        <div class="section-inner">
+          <div class="heading-split">
+            <h2 id="opciones-titulo">Con la etapa clara, ¿cómo quieres llevarla?</h2>
+            <p>
+              Sea cual sea tu etapa, puedes seguirla de varias formas. Van de menos a más implicación
+              y puedes cambiar de una a otra cuando quieras.
+            </p>
+          </div>
 
           <div class="opciones" data-opciones>
             <h3 class="op-card" id="sin-contar">
@@ -255,7 +406,7 @@
             <h2 id="bascula-titulo">Tu báscula dice cuándo toca cambiar algo.</h2>
             <p>
               Un peso suelto dice poco: sube y baja por el agua, la sal o la cena de ayer. La app mira hacia dónde va
-              tu peso, lo compara con el ritmo que elegiste y, una vez por semana, te dice si conviene ajustar.
+              tu peso, lo compara con el ritmo de tu plan y, una vez por semana, te dice si conviene ajustar.
             </p>
           </div>
 
@@ -332,8 +483,14 @@
         <div class="section-inner test">
           <div>
             <h2 id="test-titulo">¿Cuál va conmigo?</h2>
-            <p class="test-intro">Tres preguntas y te decimos por dónde empezar. No se guarda ni se envía nada.</p>
+            <p class="test-intro">Cuatro preguntas y te decimos por dónde empezar. No se guarda ni se envía nada.</p>
             <form data-test>
+              <fieldset>
+                <legend>¿Qué quieres conseguir ahora?</legend>
+                <label><input type="radio" name="meta" value="perder"><span>Perder grasa</span></label>
+                <label><input type="radio" name="meta" value="ganar"><span>Ganar músculo</span></label>
+                <label><input type="radio" name="meta" value="mantener"><span>Ganar fuerza sin cambiar de peso</span></label>
+              </fieldset>
               <fieldset>
                 <legend>¿Comes parecido de un día a otro?</legend>
                 <label><input type="radio" name="parecido" value="si"><span>Sí, casi siempre lo mismo</span></label>
@@ -371,8 +528,16 @@
               <p>Es lo ideal: por la mañana, en ayunas y siempre igual. Si un día se te olvida no pasa nada. Si faltan muchos pesajes, la app prefiere esperar antes que proponerte algo sin datos suficientes.</p>
             </details>
             <details>
-              <summary>¿Qué elijo primero, la etapa o la forma de llevarla?</summary>
-              <p>Primero la etapa: definición, normocalórica o volumen, y a qué ritmo quieres ir. Un color te avisa si ese ritmo es sensato. Después eliges una de las opciones de arriba. La primera vez, la app te guía paso a paso. Si quieres mirar más lejos, puedes <a href="../#temporada">planificar la temporada entera</a>.</p>
+              <summary>¿Por qué etapa empiezo?</summary>
+              <p>Depende de tu punto de partida. Si tienes grasa que perder, suele ir mejor empezar por definición; si ya tienes poca, por volumen. Si el orden que eliges no es el mejor para ti, la app te lo dice. Y si dudas, empieza en normocalórica y decide más adelante.</p>
+            </details>
+            <details>
+              <summary>¿Qué pasa cuando cambio de etapa?</summary>
+              <p>La app abre el bloque nuevo y te lo cuenta. Si llevas un objetivo de calorías, te enseña la cifra nueva. Después pasa unos días solo observando, porque al cambiar de etapa el peso da un salto por el agua que no es grasa ni músculo.</p>
+            </details>
+            <details>
+              <summary>¿Y si no cumplo el plan?</summary>
+              <p>No pasa nada. En Nutrición › Evolución ves si vas por delante o por detrás, y la revisión semanal te propone cómo corregirlo. Si ya no tiene sentido seguir con esas fechas, replanifica desde hoy.</p>
             </details>
             <details>
               <summary>¿La app usa IA para calcular lo que como?</summary>
@@ -394,7 +559,7 @@
         <div class="section-inner closing-inner">
           <img src="../Icono%20PRO.png" alt="" width="68" height="68" loading="lazy" decoding="async">
           <h2 id="cierre-titulo">Empieza por lo fácil. Ya afinarás.</h2>
-          <p>Descarga TrueLift, activa la nutrición y pésate mañana. Tus primeras 16 sesiones de entrenamiento incluyen PRO completo.</p>
+          <p>Descarga TrueLift, activa la nutrición, crea tu primer bloque y pésate mañana. Tus primeras 16 sesiones de entrenamiento incluyen PRO completo.</p>
           <div class="closing-actions">
             <a class="button primary is-large" href="https://play.google.com/store/apps/details?id=es.rubensoro.truelift&amp;pcampaignid=web_share" target="_blank" rel="noopener">Descargar en Google Play</a>
             <a class="button primary is-large" href="https://apps.apple.com/es/app/truelift-programaci%C3%B3n-fuerza/id6803201895" target="_blank" rel="noopener">Descargar en la App Store</a>
@@ -417,8 +582,8 @@
       </div>
     </footer>
 
-    <script src="test.js?v=20261227-1"></script>
-    <script src="../guias.js?v=20261227-1"></script>
+    <script src="test.js?v=20261227-2"></script>
+    <script src="../guias.js?v=20261227-2"></script>
     <script src="../atribucion-tiendas.js?v=20260925-2" defer></script>
   </body>
 </html>

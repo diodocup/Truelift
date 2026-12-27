@@ -1,5 +1,20 @@
 // Qué recomienda el test de la guía de nutrición. Lo usa ../guias.js.
-window.recomendarGuia = function ({ parecido, contar, entreno }) {
+const ETAPAS = { perder: "Definición", mantener: "Normocalórica", ganar: "Volumen" };
+
+window.recomendarGuia = function ({ meta, ...resto }) {
+  const forma = formaDeLlevarla(resto);
+  const etapa = ETAPAS[meta];
+  return {
+    ...forma,
+    titulo: `${etapa} ${forma.titulo.charAt(0).toLowerCase()}${forma.titulo.slice(1)}`,
+    extra: [
+      `Empieza creando un bloque de ${etapa.toLowerCase()} en el <a href="#planificador">planificador</a>.`,
+      forma.extra
+    ].filter(Boolean).join(" ")
+  };
+};
+
+function formaDeLlevarla({ parecido, contar, entreno }) {
   if (contar === "nada" && parecido === "si") {
     return {
       id: "sin-contar",
@@ -31,4 +46,4 @@ window.recomendarGuia = function ({ parecido, contar, entreno }) {
       : "Tienes una cifra diaria y su reparto en comidas como referencia, sin tener que apuntar lo que comes.",
     extra
   };
-};
+}

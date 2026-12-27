@@ -48,6 +48,277 @@ html:not(.js) .solo-js {
   text-underline-offset: 3px;
 }
 
+/* ---------- Las tres piezas ---------- */
+
+.piezas {
+  display: grid;
+  gap: 30px;
+  margin: 40px 0 34px;
+  padding: 0;
+  list-style: none;
+}
+
+.piezas li {
+  position: relative;
+  padding-top: 18px;
+  border-top: 2px solid var(--gold);
+}
+
+.piezas a {
+  color: var(--text);
+  font: 800 22px var(--sans);
+  letter-spacing: -0.015em;
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.piezas a:hover {
+  color: var(--lime);
+}
+
+.piezas p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+@media (min-width: 760px) {
+  .piezas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 34px;
+  }
+}
+
+/* ---------- Planificador ----------
+   Los colores de cada etapa son los de la temporada de la portada. */
+
+.is-cut {
+  --etapa: #7aaaec;
+  --etapa-fondo: rgba(122, 170, 236, 0.14);
+}
+
+.is-maintain {
+  --etapa: #c3cbb9;
+  --etapa-fondo: rgba(244, 247, 240, 0.08);
+}
+
+.is-bulk {
+  --etapa: var(--gold);
+  --etapa-fondo: rgba(226, 186, 74, 0.14);
+}
+
+.plan-dibujo {
+  margin: 0 0 56px;
+}
+
+.plan-curva {
+  position: relative;
+  height: 150px;
+}
+
+.plan-curva svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.plan-curva path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.p-corte {
+  stroke: var(--line-strong);
+  stroke-dasharray: 3 5;
+}
+
+.p-peso {
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* Hoy cae dentro del primer bloque: línea vertical hasta la barra. */
+.plan-hoy {
+  position: absolute;
+  bottom: -12px;
+  left: 14%;
+  height: calc(100% + 6px);
+  padding-left: 9px;
+  border-left: 2px solid var(--lime);
+  color: var(--text);
+  font: 800 14px/1 var(--sans);
+}
+
+.plan-eje {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--dim);
+  font-size: 14px;
+}
+
+.plan-barra {
+  display: grid;
+  grid-template-columns: 4fr 3fr 5fr;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan-barra li {
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--etapa);
+  border-radius: 10px;
+  background: var(--etapa-fondo);
+  font: 800 15px var(--sans);
+}
+
+.plan-dibujo figcaption {
+  margin-top: 16px;
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.etapas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 40px 34px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etapa {
+  display: flex;
+  flex-direction: column;
+  padding-top: 18px;
+  border-top: 3px solid var(--etapa);
+}
+
+/* En tres columnas, las filas de cada etapa quedan a la misma altura. */
+@media (min-width: 980px) {
+  .etapas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  .etapa {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+}
+
+.etapa h3 {
+  margin: 0 0 8px;
+  font: 800 24px var(--sans);
+  letter-spacing: -0.015em;
+}
+
+.etapa p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.etapa dl {
+  margin: 18px 0;
+}
+
+.etapa dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.etapa dt {
+  flex: none;
+  color: var(--dim);
+}
+
+.etapa dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+  text-wrap: balance;
+}
+
+.etapa-para strong {
+  color: var(--text);
+}
+
+.plan-config .op-dia {
+  gap: 14px;
+  margin-bottom: 34px;
+  font-size: 16px;
+}
+
+.plan-config .op-dia strong {
+  color: var(--text);
+}
+
+.plan-config h4 {
+  margin: 0 0 8px;
+  font: 800 19px var(--sans);
+}
+
+.plan-config .semaforo {
+  gap: 8px;
+  margin: 0;
+}
+
+.plan-mas {
+  margin-top: 72px;
+}
+
+.plan-mas h3 {
+  margin: 0 0 22px;
+  font: 900 clamp(26px, 3vw, 38px) var(--sans);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+@media (min-width: 900px) {
+  .plan-config {
+    align-items: start;
+  }
+
+  /* Dos columnas independientes: abrir una no estira a la de al lado. */
+  .plan-mas .faq-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@media (max-width: 559px) {
+  .plan-curva {
+    height: 110px;
+  }
+
+  .plan-barra li {
+    padding: 11px 10px;
+    font-size: 14px;
+  }
+
+  .plan-barra span {
+    display: none;
+  }
+}
+
 /* ---------- Opciones ----------
    Tarjeta y panel van seguidos en el HTML: en el móvil es un acordeón. En
    pantallas anchas la rejilla sube las cuatro tarjetas a la primera fila y deja

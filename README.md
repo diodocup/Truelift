@@ -53,18 +53,22 @@ fabricante (Apple, por ejemplo, no permite usar su manzana). El aviso de marcas 
 
 ## Guía de nutrición
 
-`nutricion/` (truelift.es/nutricion/) es una página aparte que explica las formas de llevar la nutrición, de menos a
-más. Usa `styles.css`, `guias.css` y `guias.js`; no carga `script.js`. Lo que recomienda el test está en
-`nutricion/test.js`.
+`nutricion/` (truelift.es/nutricion/) es una página aparte. Explica primero el planificador (`#planificador`), que es
+el que marca la etapa, después las formas de llevarla, de menos a más, y por último la báscula. Usa `styles.css`,
+`guias.css` y `guias.js`; no carga `script.js`. Lo que recomienda el test está en `nutricion/test.js`.
 
 - Cada opción tiene su enlace directo, que la abre: `#sin-contar`, `#objetivo`, `#registro`, `#ciclado`.
+- La portada enlaza a la guía desde la sección de nutrición y, a `#planificador`, desde la de la temporada.
+- El dibujo del plan es un ejemplo inventado; los colores de cada etapa son los de la temporada de la portada.
 - Sin JavaScript se ven todas las opciones abiertas y desaparece el test.
-- **Solo está en español.** El enlace de la portada lleva `data-only-langs="es"` y `script.js` lo oculta en EN y
-  PT-BR. Si se traduce, hay que quitar ese atributo y añadir la frase del enlace a los dos ficheros de traducción.
+- **Solo está en español.** Los enlaces de la portada llevan `data-only-langs="es"` y `script.js` los oculta en EN y
+  PT-BR. Si se traduce, hay que quitar ese atributo y añadir las frases de los enlaces a los dos ficheros de traducción.
 - Como en el resto de textos para el usuario, no se dan umbrales, porcentajes ni plazos del algoritmo.
 - Las capturas `capturas/es/guia-*.jpg` no son del móvil: salen del código de la app (2.2.0) con los datos de su
   demo. La de la revisión con ajuste (`guia-ajuste`, `guia-opciones`) usa esa demo en alimentación habitual, con
-  los pesajes algo por encima de lo previsto y menos pasos, para que proponga un cambio.
+  los pesajes algo por encima de lo previsto y menos pasos, para que proponga un cambio. Las del planificador
+  (`guia-bloque`, `guia-temporada`) usan la demo con las duraciones acortadas, para que el plan de ejemplo salga en
+  verde.
 - La guía de entrenamiento está retirada de momento. Se recupera revirtiendo el commit «Retirar la guía de
   entrenamiento».
 
