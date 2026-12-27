@@ -1877,6 +1877,10 @@ h3 {
    así que los números de paso y la nota llevan el oro; los títulos van en blanco
    para que los cuatro pasos se lean de un tirón. */
 
+.guide-link {
+  margin: 30px 0 0;
+}
+
 .nutri-plate {
   margin-top: 76px;
   padding-top: 60px;
