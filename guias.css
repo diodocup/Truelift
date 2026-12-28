@@ -552,6 +552,13 @@ html:not(.js) .solo-js {
   line-height: 1.5;
 }
 
+.op-widget {
+  margin: 0;
+  color: var(--bright);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
 .op-para strong {
   color: var(--gold);
 }

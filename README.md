@@ -58,7 +58,8 @@ el que marca la etapa, después las formas de llevarla, de menos a más, y por �
 `guias.css` y `guias.js`; no carga `script.js`. Lo que recomienda el test está en `nutricion/test.js`.
 
 - Cada opción tiene su enlace directo, que la abre: `#sin-contar`, `#objetivo`, `#registro`, `#ciclado`.
-- La portada enlaza a la guía desde la sección de nutrición y, a `#planificador`, desde la de la temporada.
+- La portada enlaza a la guía desde la sección de nutrición, a `#registro` desde la del registro de comidas y a
+  `#planificador` desde la de la temporada.
 - El dibujo del plan es un ejemplo inventado; los colores de cada etapa son los de la temporada de la portada.
 - Sin JavaScript se ven todas las opciones abiertas y desaparece el test.
 - **Solo está en español.** Los enlaces de la portada llevan `data-only-langs="es"` y `script.js` los oculta en EN y
@@ -93,6 +94,7 @@ qué falta, extrae los textos de `index.html` y busca cada uno como `"<frase>"` 
 
 Las capturas de la landing viven en `capturas/<idioma>/<nombre>.jpg` (`es`, `en`, `pt-BR`), con el
 mismo nombre de archivo en los tres idiomas. `script.js` cambia la carpeta al cambiar de idioma.
+Si el archivo no es `.jpg`, el `<img>` lleva su extensión en `data-shot-ext` (los widgets son `.webp`).
 Si una captura solo existe en algunos idiomas, la `<figure>` lo indica con `data-shot-langs`
 (por ejemplo `data-shot-langs="es"`) y se oculta en los demás.
 
@@ -115,6 +117,28 @@ Las de nutrición `energia`, `macros`, `comidas` y `menu-ia` salen tanto en la s
 como en la galería. Las de TrueLift Escritorio viven aparte, en `capturas/escritorio/`, y no cambian
 con el idioma porque el escritorio solo está en español: son capturas reales de `escritorio/` con la
 copia de ejemplo importada (ventana de 1440×900 a 1,5×, reducidas a 1600 px y JPEG ~82).
+
+## Registro de comidas, widgets y novedades
+
+Es lo que anuncia la portada desde la 2.2.0 (27/12/2026). La franja del hero que lleva «Novedad» es la del
+registro de comidas; en el móvil, la del planificador se oculta para no alejar los botones de descarga.
+
+- `#registro-comidas` (PRO): buscar, cantidad, el día y el informe, más «Hidratos según el entreno».
+- `#widgets`: «Comidas de hoy» (PRO) y «Tu semana» (gratis; pasos y calorías con PRO). **Los dos se anuncian solo
+  para Android.** «Comidas de hoy» para iPhone está escrito, pero sin probar: cuando funcione, hay que añadirlo en
+  la ficha del widget, en la franja del hero, en la tabla de planes, en la pregunta frecuente y en la guía.
+- `#novedades`: el resto de mejoras, cada una con su etiqueta Gratis (`.tag-free`) o PRO (`.tag-pro`).
+- El informe semanal (gratis) va dentro de `#progreso`.
+
+De dónde salen las imágenes:
+
+- `registro-comidas` y `hidratos` en `es` son capturas del móvil. El resto (`buscador`, `cantidad`,
+  `informe-dieta`, `informe-dieta-2`, `informe-semanal` y las de `en` y `pt-BR`) salen del código de la app con los
+  datos de su demo, en cada idioma.
+- `widget-comidas.webp` y `widget-semana.webp` son las vistas previas que la app enseña en Android al elegir widget
+  (`drawable-*-nodpi/widget_*_previa.webp`). Traen las esquinas transparentes.
+- `capturas/widgets/semana-*.webp`: los cinco diseños de «Tu semana». No llevan texto, así que valen para todos los
+  idiomas.
 
 ## Planificador de temporada
 
@@ -151,11 +175,12 @@ la app. `coach/` y `escritorio/` solo conservan:
 
 El código completo se guarda fuera de este repositorio, en una copia local del autor.
 
-El informe mensual es PRO en la app: la comparativa y la lista de Gratis no lo incluyen.
+El informe mensual es PRO en la app: la comparativa y la lista de Gratis no lo incluyen. El semanal, en cambio, es
+gratis. También lo es importar una rutina desde Excel; exportarla no.
 
 ## Nutrición: calorías, macros y menú con IA
 
-Dentro de `#nutricion`, el bloque «¿Prefieres pesar lo que comes?» enseña en cuatro pasos el gasto
+Dentro de `#nutricion`, el bloque «Calorías, macros y menú» enseña en cuatro pasos el gasto
 estimado y las calorías de la fase, los macros del día, el reparto en comidas y el menú semanal con
 IA externa (la app prepara el prompt; TrueLift no llama a ninguna IA). Como en la app, los textos
 explican el qué y el para qué, sin umbrales, porcentajes ni detalles del cálculo.
