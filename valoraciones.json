@@ -1,14 +1,23 @@
 {
-  "actualizado": "2026-12-31T13:11:54.409Z",
+  "actualizado": "2027-01-01T13:43:38.508Z",
   "android": {
     "nota": 4.7,
     "total": 29
   },
   "ios": {
     "nota": 5,
-    "total": 16
+    "total": 17
   },
   "resenas": [
+    {
+      "id": "as:14978732610",
+      "tienda": "ios",
+      "autor": "MarkosAle",
+      "estrellas": 5,
+      "texto": "Muy completa. Llevo 2 meses usando TrueLift y me parece genial. Es muy completa: permite llevar un registro detallado de los entrenamientos y, en base a eso, se va ajustando a tus objetivos y a tu progreso. Si de verdad quieres progresar, es la mejor app",
+      "fecha": "2026-12-30",
+      "idioma": "es"
+    },
     {
       "id": "gp:473a4450-8582-4bbc-b4b3-72fd9ad9a2b8",
       "tienda": "android",
@@ -16,6 +25,24 @@
       "estrellas": 5,
       "texto": "¡Me parece una obra maestra! De gran ayuda para entrenar sin necesitar hojas de cálculo externas. ¡La recomiendo sin duda!",
       "fecha": "2026-11-26",
+      "idioma": "es"
+    },
+    {
+      "id": "as:14704347692",
+      "tienda": "ios",
+      "autor": "cañadadelhoyense",
+      "estrellas": 5,
+      "texto": "Muy buena app para entrenar. Una aplicación sencilla, intuitiva y muy cómoda para llevar el seguimiento de los entrenamientos en el gimnasio. Permite registrar los ejercicios y ver tu progresión de forma clara, lo que ayuda mucho a mantener la motivación y seguir mejorando. Muy recomendable si entrenas fuerza y quieres tener todo organizado.",
+      "fecha": "2026-10-24",
+      "idioma": "es"
+    },
+    {
+      "id": "as:14673924632",
+      "tienda": "ios",
+      "autor": "Pakobellon",
+      "estrellas": 5,
+      "texto": "Muy buena aplicación para progresar en el gimnasio, la llevo utilizando hará más o menos un mes y cada vez me gusta más.",
+      "fecha": "2026-10-16",
       "idioma": "es"
     },
     {
